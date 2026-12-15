@@ -12,7 +12,7 @@ proved in the manuscript.
 from math import acos, acosh, atan, atanh, cosh, sinh, tanh
 from fractions import Fraction as F
 from itertools import product
-from math import atan2, cos, exp, pi, sin, sqrt, tan
+from math import atan2, cos, exp, isqrt, pi, sin, sqrt, tan
 from random import Random
 
 checks = 0
@@ -47,6 +47,11 @@ def times(c, v):
 
 def dot(x, y):
     return sum(a * b for a, b in zip(x, y))
+
+
+def rational_square(x):
+    return (x >= 0 and isqrt(x.numerator)**2 == x.numerator
+            and isqrt(x.denominator)**2 == x.denominator)
 
 
 def diag(*values):
@@ -118,7 +123,7 @@ def frame_test():
                     "Jacobi sign in frame")
             require(mm(D, flight(k, b)) == flight(k, (a + b) / (1 - k*a*b)),
                     "flight addition")
-            require(mm(R, mm(Z, D)) == mm(mm(R, Z), D), "left and right actions")
+            require(mm(R, mm(Z, D)) == mm(mm(R, Z), D), "matrix associativity for R, Z, D")
             basis = (vec(2, 3), vec(-5, 4))
             X, Y = tr(mm(Z, basis))
             WX, WY = tr(mm(mm(Z, flight(k, -a)), basis))
@@ -179,7 +184,10 @@ def frame_test():
 
 
 def spherical_examples():
-    """Enumerate actual crossing times in floating point."""
+    """Compute wall events in floating point and sample the intervening arcs.
+
+    The sampled cutoff margins give no continuous first-hit guarantee.
+    """
     def unit(x):
         return times(1.0 / sqrt(dot(x, x)), x)
 
@@ -209,7 +217,7 @@ def spherical_examples():
         expected = m + d - 1 if extra else 2*m
         gaps = [b - a for a, b in zip(events, events[1:] + [events[0]+T])]
         require(len(events) == expected and min(gaps) > 1.e-7 and max(gaps) < pi,
-                "distinct transverse events, short arcs")
+                "sector event count and cyclic time gaps")
         x, v, t = P, V, 0.
         collision_states, labels = [], []
         min_gap = 1.
@@ -220,7 +228,7 @@ def spherical_examples():
                 u = length*j/9
                 point = add(times(cos(u), x), times(sin(u), v))
                 values = [dot(n, point) for n in walls]
-                require(min(values) > -2.e-10, "folded arc exits the chamber")
+                require(min(values) > -2.e-10, "sampled point in the folded chamber")
                 if extra:
                     min_gap = min(min_gap, sorted(values)[1]/sum(values))
                 else:
@@ -234,31 +242,31 @@ def spherical_examples():
             label = min(range(len(walls)), key=distances.__getitem__)
             n = walls[label]
             require(abs(distances[label]) < 1.e-9 and sorted(distances)[1] > 1.e-8,
-                    "unique smooth wall")
-            require(dot(n, v) < -1.e-8, "wrong inward sign at incoming contact")
+                    "one active wall at the computed event")
+            require(dot(n, v) < -1.e-8, "incoming velocity against the inward normal")
             v = add(v, times(-2*dot(v, n), n))
             require(dot(v, n) > 1.e-8 and abs(dot(x, v)) < 1.e-9,
                     "reflected velocity check")
             collision_states.append(x+v)
             labels.append(label)
-        require(close(x, P) and close(v, V), "physical return on smoothed chamber")
+        require(close(x, P) and close(v, V), "numerical return in the folded chamber")
         require(all(not close(collision_states[0], z) for z in collision_states[1:]),
-                "smaller iterate already fixed")
+                "no earlier sampled repeat of the first collision state")
         require((expected - (d+1)*(1 if extra else 2)) % 2 == 0, "determinant parity")
         if extra:
             require(all(labels.count(i) == 1 for i in range(2, d+1)), "single extra wall")
             eps = min(min_gap/3, 0.25/(d+1))
             phi = lambda s: exp(1/eps - 1/(eps-s)) if s < eps else 0.
             require(eps > 0 and phi(0.) == 1 and phi(min_gap) == 0 and
-                    0 <= phi(0.01*eps) < 1, "simplex cutoff")
+                    0 <= phi(0.01*eps) < 1, "simplex cutoff at three arguments")
         else:
             R = max_ratio+1.
-            require(R > 1 and tan(h) > 0, "finite gnomonic sector cap")
+            require(R > 1 and tan(h) > 0, "cap radius parameter from sampled ratios")
     for d, m in product((2, 3, 4, 6, 9, 12), (2, 3, 4, 5, 8, 13)):
         check_orbit(d, m, False)
     for d, m in product((2, 4, 6, 8, 10), (2, 4, 6, 10)):
         check_orbit(d, m, True)
-    # An odd-order dihedral group does not contain the antipodal rotation.
+    # None of the rotations for a sector of angle pi/3 is a half-turn.
     negative(all(abs(cos(2*pi*j/3)+1) > 0.49 for j in range(3)),
              "treating an odd sector count as antipodally invariant")
 
@@ -351,7 +359,7 @@ def confocal_frames():
         require(plus(C, B, -1) == tuple(times(-t, row) for row in mm(mm(C, G), B)),
                 "resolvent law including passive directions")
         f, h = det_class(B, Z), det_class(C, Z)
-        require(f*h != 0, "independent regular input charts")
+        require(f*h != 0, "two nonzero input discriminants")
         TwoRoots.rad = (F(1), f, h, f*h)
         r, s = TwoRoots((0, 1, 0, 0)), TwoRoots((0, 0, 1, 0))
         first = step(G, B, Z, r)
@@ -408,22 +416,40 @@ def passive_and_switch():
         t = -w
         n1 = vec(-t*t, 2*t, -1)
         require(dot(after, vec(1, t, t*t)) == 0, "second fold root")
-        # Signed angle reverses at reflection and reverses at sheet change.
+        # Compare slope offsets from the tangent slopes at the two roots.
         require(after[1] - 2*t == w and l[1] == w, "advance has positive transverse jet")
         require(form(G, n1, n1) == 1+4*w*w+k*w**4, "chart normal at second root")
         negative(after[1] == -l[1] != l[1], "omitting second near root")
-    # Identity for conormal transfer through a moving reflection.
-    for rank in (1, 2, 4):
-        S = diag(*(tuple(range(1, rank+1)) + (0,)))
-        v = tuple(F(j+2, j+1) for j in range(rank+1))
-        x = tuple(F(1, j+3) for j in range(rank+1))
+    # Optical incidence with b=1. Choose s_i so s_i/(lambda-s_i)=1/i^2,
+    # and v_i=i*y_i for a rational unit y. The last direction is passive.
+    for y in (vec(1), vec(F(3, 5), F(4, 5)), times(F(1, 5), vec(1, 2, 2, 4))):
+        rank = len(y)
         lam = F(10)
-        alpha = tuple(-s[i]*v[i]/(lam-s[i]) for i, s in enumerate(S))
+        eigenvalues = tuple(lam/(1+i*i) for i in range(1, rank+1)) + (F(0),)
+        S = diag(*eigenvalues)
+        v = tuple(i*z for i, z in enumerate(y, 1)) + (F(2, 3),)
+        x = tuple(F(1, j+3) for j in range(rank+1))
+        alpha = tuple(-s*z/(lam-s) for s, z in zip(eigenvalues, v))
+        require(sum(s*z*z/(lam-s) for s, z in zip(eigenvalues, v)) == 1,
+                "secular equation at rank %d" % rank)
+        require(-dot(alpha, v) == 1 and dot(alpha + (1,), v + (1,)) == 0,
+                "incident conormal annihilates the ray")
         require(mv(S, add(alpha, times(-1, v))) == times(lam, alpha),
                 "spectral optical equation")
+        inv_alpha = tuple(z/s for z, s in zip(alpha, eigenvalues) if s)
+        require(alpha[-1] == 0 and lam*dot(alpha[:-1], inv_alpha) == dot(alpha, alpha)+1,
+                "optical quadratic equation on the image")
+        require(add(alpha[:-1], times(-lam, inv_alpha)) == v[:-1],
+                "recover the active incident direction")
+        require(lam*sum(s*z*z/(lam-s)**2 for s, z in zip(eigenvalues, v))
+                == dot(alpha, alpha)+1, "scaled negative secular derivative")
         require(dot(alpha, mv(S, x)) - dot(v, mv(S, x)) == lam*dot(alpha, x),
                 "unfolded moving normal")
         negative(mv(S, add(alpha, v)) != times(lam, alpha), "wrong normal displacement")
+        # Simultaneous scaling preserves the linear equation but loses incidence.
+        doubled, ray = times(2, alpha), times(2, v)
+        negative(mv(S, add(doubled, times(-1, ray))) == times(lam, doubled)
+                 and -dot(doubled, ray) != 1, "linear optical equation alone")
     # Different homogeneous marks on the same line give a nonzero wedge.
     for k in (-1, 1):
         g = diag(k, 1, 1, 1)
@@ -617,12 +643,18 @@ def sign_tests():
     a, b, t, p, q, U, V = symbols("a b t p q U V")
     require(4*a**3-27*(t**3-a*t)**2 == (3*t*t-a)**2*(4*a-3*t*t),
             "local reflected discriminant")
-    # det(multiplication by U t^2 + V a) on 1,t,t^2, with t^3=a t+b.
-    det = V*a*((U+V)**2*a*a) + U**3*b*b
+    # Columns of multiplication by U*t^2+V*a on 1,t,t^2. Reduce each
+    # successive product with t using t^3 = a*t+b.
+    def times_t(column):
+        c0, c1, c2 = column
+        return b*c2, c0+a*c2, c1
+    first = (V*a, Poly(), U)
+    second = times_t(first)
+    det = det3(tr((first, second, times_t(second))))
     product3 = U**3*b*b + V*(U+V)**2*a**3
     require(det == product3, "cubic norm")
     wrong = U**3*b*b+V*(U-V)**2*a**3
-    negative(wrong != product3, "wrong resultant sign")
+    negative(wrong != det, "wrong resultant sign")
     # Leading ratios for the four normal-denominator cases.
     bval = t**3-a*t
     slopes = [(6*t*t-a, Poly(1)), (3*a*t*t, 2*a-3*t*t),
@@ -668,7 +700,7 @@ def sign_tests():
             for prev in quadratics[i][:j]:
                 require(coprime((h, g, f), prev[::-1]), "quartic sign factors disjoint")
         require(pair == scale, "quartic ordered pair row %d" % i)
-    # Plane quartic singular residual equation and real obstruction.
+    # A quartic residual discriminant and the order-four tangent factor.
     require((b*t+2)**2-4*t**4 == -(2*t*t-b*t-2)*(2*t*t+b*t+2),
             "triple-point tangent residual")
     require((t-1)**2*(t*t+2*t+3) == t**4-1-4*(t-1), "order-four multiplier")
@@ -677,39 +709,50 @@ def sign_tests():
 
 
 def signed_contacts():
-    # Sphere: a nonlinear cubic cone in four coordinates, independent of the
-    # fourth, and a sphere of revolution Q_4 = 3/5.  The old shared chord
-    # has points P,Q.  Only projective normalization changes angular scale.
+    # Local data for a cubic cone independent of x3 and the latitude x3=3/5.
+    # Evaluate the gradient and restricted Hessian at two homogeneous lifts
+    # on a common flat. The tests below use only these contact data.
     G = diag(1, 1, 1, 1)
-    n = vec(3, 0, -3, 0)
+    axes = ("x0", "x1", "x2", "x3")
+    x0, x1, x2, _ = map(Poly, axes)
+    cubic = x0**3+x0*x1**2-x2**3
+    def at(poly, point):
+        for var, value in zip(axes, point):
+            poly = poly.sub(var, value)
+        return poly.a.get((), F(0))
+    def gradient(point):
+        return tuple(at(cubic.diff(var), point) for var in axes)
     Q = vec(F(4,5), 0, 0, F(3,5))
-    N = vec(F(-3,5), 0, 0, F(4,5))
+    N = times(F(5, 4), add(G[3], times(-Q[3], Q)))
     a = F(-3, 4)
     D = add(N, times(-a, Q))
-    require(dot(N, N) == 1 and D == vec(0, 0, 0, F(5,4)), "universal vertex vector")
+    require(dot(N, Q) == 0 and dot(N, N) == 1 and D == vec(0, 0, 0, F(5,4)),
+            "latitude normal and vertex component")
     for j in (-4, -2, 0, 1, 2, 5):
         P = vec(1, 0, 1, j)
+        n = gradient(P)
         b = dot(P, N)
         P1 = add(P, times(-2*b, D))
         require(P1 == add(reflect(G, N, P), times(2*a*b, Q)),
                 "orientation-one triangular change")
-        require(P1[:3] == P[:3] and dot(P1, n) == 0 and dot(P, n) == 0,
-                "same active position on the cone")
+        require(P1[:3] == P[:3] and at(cubic, P1) == at(cubic, P) == 0
+                and gradient(P1) == n == vec(3, 0, -3, 0), "same active point and conormal")
         # Compute signs without square roots using unnormalized projections.
         def U(p):
             return add(times(dot(p, p), Q), times(-dot(p, Q), p))
         require(dot(n, U(P))*dot(n, U(P1)) > 0, "sign preserved in flat interchange")
         negative(dot(n, U(P))*dot(n, reflect(G, n, U(P))) < 0,
                  "identical-point cancellation cannot have equal signs")
-        T = diag(6, 2, -6, 0)
-        e = vec(0, 1, 0, 0)
         for y in (P, P1):
-            require(form(T, e, e) == 2 and form(T, y, e) == form(T, y, y) == 0,
-                    "positive angular curvature, radial and vertex in kernel")
+            T = tuple(tuple(at(cubic.diff(r).diff(s), y) for s in axes) for r in axes)
+            tangent = (y, G[1], G[3])
+            require(mv(tangent, n) == vec(0, 0, 0)
+                    and mm(mm(tangent, T), tr(tangent)) == diag(0, 2, 0),
+                    "restricted Hessian on radial, angular and vertex directions")
         N1 = reflect(G, n, N)
         require(all(reflect(G, n, reflect(G, N, x)) == reflect(G, N1, reflect(G, n, x))
                     for x in G), "symmetry interchange on all columns")
-    # Non-flat antipodal example F(X)=X_last-eps*X_1^3 on the sphere.
+    # One antipodal pair on F(X)=X_last-eps*X_0^3 on the sphere.
     x, y = F(40,41), F(9,41)
     eps = y/x**3
     P, U = (x, F(0), y), (-y, F(0), x)
@@ -717,8 +760,11 @@ def signed_contacts():
     require(dot(P, P) == dot(U, U) == 1 and dot(P, U) == 0 and dot(grad, U) > 0,
             "transverse meridian on odd spherical graph")
     normal = add(grad, times(-dot(grad, P), P))
-    require(reflect(diag(1, 1, 1), normal, times(-1, U)) == U, "deformed antipodal return")
-    negative((2*eps*x**3)*(2*eps*(-x)**3) < 0, "odd example is not weakly convex")
+    require(reflect(diag(1, 1, 1), normal, times(-1, U)) == U, "antipodal reflection")
+    # Along the middle coordinate the ambient Hessian vanishes. The
+    # spherical Hessian on that unit direction is -grad(F) dot P.
+    negative((-dot(grad, P))*(-dot(grad, times(-1, P))) < 0,
+             "same curvature sign at both antipodes")
 
 
 def conic_advances():
@@ -743,7 +789,7 @@ def conic_advances():
     # Adding the diagonal discriminant to a pencil does not alter the reflection.
     dual(G22, q*q, p)
     dual(G211, 2*(1+2*p*p+2*q*q)*q-p*(1+4*p*q), 1+4*p*q)
-    # Four simple roots, no pole normalization assumed. Use a generic metric.
+    # A specific diagonal metric whose restriction has four simple roots.
     G = diag(1, 2, -3)
     reflected = add(times(form(G, n, n), l), times(-2*form(G, l, n), n))
     require(form(G, l, l)*(reflected[1]**2-4*reflected[0]*reflected[2])
@@ -763,7 +809,7 @@ def conic_advances():
         require(u1*u2 == (p+q)**2-4*m*m*D, "horocycle power norm counterexample")
         require(1-4*m*m != 0 and 16*m*m != 0, "rank three norm conic")
         negative(u1*u2 != (p+q)**2, "zero norm incorrectly imported from Euclidean law")
-    # The two-conic exceptional equation, exact polynomial checks in x,y.
+    # Test the change to x,y by polynomial substitution in u,v.
     for c, e, h0 in ((F(2), F(4), F(3)), (F(-3), F(5), F(2, 5)),
                      (F(1, 2), F(2, 3), F(-2))):
         u0 = h0*(c*c-e*e)/4
@@ -800,29 +846,39 @@ def conic_advances():
     require(fi(1)*fi(-1) == C0*D0*(shift_u(0)-3-4*k)**2,
             "exact double-confocal norm identity")
     negative(fi(1)*fi(-1) != C0*(shift_u(0)-3-4*k)**2, "lost second conic")
-    # rho parameterizes the two roots of the dual chord tangency equation.
+    # Substitute one of the two multiplier choices into the chord equation.
     for rho, zz in product((F(2), F(-3, 2), F(5, 4)), (F(1, 4), F(-2, 3), F(9, 2))):
         alpha_over_gamma = (rho+1/rho+2)/4
         x, xp = (zz+1/zz)/2, (zz*rho+1/(zz*rho))/2
         require((x+xp)**2 == 4*alpha_over_gamma*(x*xp+1-alpha_over_gamma),
                 "two-conic multiplier")
-    # A genuine double root field at a pencil level. Each sign reverses its
-    # own multiplier. Independence of orders at gamma=0 is tested separately.
-    gamma, c, e = F(5), F(2), F(3)
+    # At this rational level the two independent square classes give a
+    # biquadratic field. Changing either root inverts its own multiplier.
+    gamma, c, e = F(6), F(2), F(3)
     f, h0 = c*c-gamma, e*e-gamma
+    require((f, h0) == (-2, 3), "chosen multiplier radicands")
+    for radicand in (f, h0, f*h0):
+        require(not rational_square(radicand), "nonsquare class %s" % radicand)
+    negative(rational_square(F(4)) and rational_square(F(9, 4)),
+             "accepting a square radicand")
+    negative(not rational_square(F(2)) and not rational_square(F(8))
+             and rational_square(F(2)*F(8)), "dependent nonsquare radicands")
     TwoRoots.rad = (F(1), f, h0, f*h0)
     for t, R, idx in ((c, TwoRoots((0,1,0,0)), 1), (e, TwoRoots((0,0,1,0)), 2)):
         rho = (t+R)*(t+R)/gamma
-        require(rho*rho.flip(idx) == 1 and rho+rho.flip(idx) == 4*t*t/gamma-2,
+        require(rho*rho.flip(idx) == 1 and rho+rho.flip(idx) == 4*t*t/gamma-2
+                and rho.flip(3-idx) == rho,
                 "signed multiplier inverse")
+    # Assume the four valuation sign pairs over gamma=0 proved in the
+    # manuscript. Test their linear combinations for bounded exponents.
     for i, j0 in product(range(-10, 11), repeat=2):
         poles = {i*x+j0*y for x, y in product((-1, 1), repeat=2)}
-        require((poles == {0}) == (i == j0 == 0), "two independent pole orders")
-    # A four-term Laurent polynomial identity checked coefficientwise.
+        require((poles == {0}) == (i == j0 == 0), "combining prescribed order signs")
+    # Trace discriminant for A+B*sqrt(d0).
     A, B, d0 = symbols("A B d0")
     nu = A*A-B*B*d0
     require(4*A*A-4*nu == 4*B*B*d0, "trace norm 4 B^2 d_B")
-    # Shifts are represented by sets of integer exponents with XOR addition.
+    # Sample finite supports over F_2, with symmetric difference for addition.
     for m in range(1, 13):
         for eps in (0, 1):
             test = {j for j in range(-41, 45) if (7*j + 11) % 13 < 6}
@@ -831,6 +887,7 @@ def conic_advances():
             residue_sum = lambda A: sum(i % (2*m) == 0 for i in A) % 2
             require(residue_sum(left) == 0 and residue_sum(right) == 1,
                     "one-conic trace parity")
+        # In two variables, specialize X=1 by taking the parity at each Y power.
         for l0 in (1, -3, 11):
             test = {(j, i) for j in range(-4, 4) for i in range(0, 7) if (j+2*i) % 3}
             out = {(m, -l0), (-m, l0)}
@@ -958,14 +1015,14 @@ def convex_control():
 
 
 def ball_orbits():
-    # Input half angle and triangle/square generators chosen algebraically.
+    # Rational half-parameters and central cosines for q=3,4,6.
     # A regular q-gon uses C_ell=1-k(1-cos(2pi/q))*S_r^2.
     for k, h, cosine in product((-1, 1), (F(1,11), F(1,9)), (F(-1,2), F(0), F(1,2))):
         g = diag(k, 1, 1)
         radial = flight(k, h)
         c, s = radial[0][0], radial[1][0]
-        # Use unnormalized opposite angular coordinates. Reflection only
-        # changes a vector in the radial 2-plane, so compare there exactly.
+        # Project the neighbor and the unnormalized edge velocities onto
+        # the radial plane. The angular velocity is unchanged by reflection.
         P, normal = vec(c, s, 0), vec(-k*s, c, 0)
         C = 1-k*(1-cosine)*s*s
         neighbour = vec(c, s*cosine, 0)
@@ -1108,20 +1165,19 @@ def curved_hemispheres():
 
 
 def confocal_and_passive():
-    # A real point on a specified member of a diagonal pencil in both signatures.
-    for k in (-1, 1):
+    # Exact unit positions on diagonal quadrics in H^3 and S^3.
+    for k, p, B in ((-1, vec(2, 1, 1, 1), diag(-2, 1, 3, 4)),
+                    (1, times(F(1, 2), vec(1, 1, 1, 1)), diag(-6, 1, 2, 3))):
         g = diag(k, 1, 1, 1)
-        data = (1.5, -.7, 2.3, .4)
-        B = diag(*(1/x for x in data))
-        C = diag(*(1/(x+.25*h) for x, h in zip(data, (k, 1, 1, 1))))
-        x = (.6, 0., .3, -.2)
-        p = (x[0], sqrt(-form(B, x, x)/B[1][1]), .3, -.2)
-        require(abs(form(B, p, p)) < 1e-14, "point of the pencil")
+        C = inverse(plus(inverse(B), g, F(1, 8)))
+        require(form(g, p, p) == k and p[0] > 0, "unit position with positive x0")
+        require(form(B, p, p) == 0, "position on the reflecting quadric")
         n = mv(B, p)
         q = mv(g, n)
+        require(form(g, p, q) == 0 and form(g, q, q) > 0, "spacelike tangent normal")
         h = form(C, p, q)
         lhs = add(times(h, mv(C, p)), times(-form(C, p, p), mv(C, q)))
-        require(distance(lhs, times(h, n)) < 1e-13, "confocal discriminant identity")
+        require(h != 0 and lhs == times(h, n), "exact confocal discriminant identity")
 
     # Verify the light-cone lift and its full differential as polynomials.
     x, y, z, a, b, c, u, v, w, t, h = symbols("x y z a b c u v w t h")
@@ -1368,7 +1424,10 @@ def flex_limits():
 
 
 def balls_and_jet_tests():
-    """Numerical side lengths and exact low-dimensional tests of the jet equations."""
+    """Numerical triangles, selected local constraints and a finite parity table.
+
+    These samples neither construct nor decide the full jet systems T_j.
+    """
     for k in (-1, 1):
         if k == -1:
             r, C, S = 1., cosh, sinh
@@ -1389,7 +1448,7 @@ def balls_and_jet_tests():
             n = (-k*S(r), C(r)*cos(t), C(r)*sin(t))
             require(distance(reflect(g, mv(g, n), v), sides[(i+1) % 3][1]) < 1e-13,
                     "specular triangle")
-        # Rational flight frames and the equations at a normal collision.
+        # A single rational flight and center data at normal incidence.
         P, U, A = diag(1, 1, 1)
         Z = tr((P, U))
         for t in (F(1, 7), F(2, 3)):
@@ -1401,9 +1460,27 @@ def balls_and_jet_tests():
             require(Q == add(times(c, P), times(s, U)) and
                     V == add(times(-k*s, P), times(c, U)), "flight recursion")
             require(form(g, Q, Q) == k and form(g, Q, V) == 0 and form(g, V, V) == 1,
-                    "jet system frame constraints")
+                    "position and velocity Gram constraints")
             require(form(g, n, A) == 0 and 2*form(g, n, V) == form(g, n, n) > 0,
-                    "jet system conormal constraints")
+                    "one tangent direction and the normal incidence identity")
+    # Spherical cap P=(c,s*sqrt(1-|y|^2),s*y), n=2*(-s,c*sqrt(...),c*y)
+    # at y=0. Use two independent y-directions in the contact 2-jet.
+    c, s = F(4, 5), F(3, 5)
+    n = vec(-2*s, 2*c, 0, 0)
+    dirs = (vec(1, 0), vec(2, 1))
+    def hessian_entry(a, b):
+        d2p = vec(0, -s*dot(a, b), 0, 0)
+        dp = vec(0, 0, *times(s, b))
+        dn = vec(0, 0, *times(2*c, a))
+        require(-dot(n, d2p) == dot(dn, dp), "differentiated cap conormal equation")
+        return -dot(n, d2p)
+    H = tuple(tuple(hessian_entry(a, b) for b in dirs) for a in dirs)
+    def sylvester2(A):
+        return A[0][0] > 0 and A[0][0]*A[1][1] > A[0][1]*A[1][0]
+    require(H == tr(H) and sylvester2(H), "positive cap second form")
+    negative(not sylvester2(tuple(times(-1, row) for row in H)),
+             "reversed normal with positive determinant")
+    negative(not sylvester2(diag(1, 0)), "semidefinite jet treated as definite")
     for d, q in product(range(2, 16), range(1, 42)):
         possible = any((-1)**q == sig**(d+1) and (sig == 1 or q >= d+1)
                        for sig in (-1, 1))
@@ -1415,7 +1492,7 @@ def balls_and_jet_tests():
 def main():
     tests = [
         ("sphere and hyperboloid frames, reflection, phase and level sets", frame_test),
-        ("56 spherical sector trajectories with least periods (floating point)", spherical_examples),
+        ("56 folded sector orbits and sampled cutoff margins (numerical)", spherical_examples),
         ("exact two-root actions, Gram matrices and confocal signs", confocal_frames),
         ("passive shear, fold, conormal and null-center tests", passive_and_switch),
         ("curved commutators, projective ODE and flat spiral", direction_equations),
@@ -1424,14 +1501,14 @@ def main():
         ("conic pencils, horocycle norm counterexample and trace parity", conic_advances),
         ("ordered quadrics and indefinite factor recurrence", ordered_quadrics),
         ("convex support defect and product variation", convex_control),
-        ("regular hyperbolic and spherical ball polygons", ball_orbits),
+        ("radial edge identities for ball polygons in both curvatures", ball_orbits),
         ("closed polygons and oriented line returns (numerical)", polygon_multipliers),
         ("odd graphs and orthant trajectories (numerical)", curved_hemispheres),
         ("confocal samples and symbolic null-axis lifts", confocal_and_passive),
         ("Lorentzian conics and the osculating norm counterexample", lorentz_conics),
         ("Jordan systems and singular isotropy", exceptional_forms),
         ("weighted limits and discriminants at isotropic flexes", flex_limits),
-        ("ball triangles, flight equations and spherical parity", balls_and_jet_tests),
+        ("ball triangles (numerical), local frame and cap tests, parity", balls_and_jet_tests),
     ]
     for name, fn in tests:
         fn()
