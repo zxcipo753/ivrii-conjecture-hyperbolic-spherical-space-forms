@@ -1,0 +1,29 @@
+{
+  "title": "Finite-Order Nondegeneracy and Measure-Zero Periodic Trajectories for Smooth Billiards in Hyperbolic and Spherical Space Forms",
+  "version": "1.0.0",
+  "publication_date": "2026-12-15",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>For every smooth bounded billiard in hyperbolic space of dimension d ≥ 2, each regular fixed point of every positive iterate of the collision map has finite order of contact with the identity. The regular periodic states are contained in countable unions of smooth hypersurfaces and have Liouville measure zero. Geodesic balls attain the sharp Hausdorff dimension bounds 2d − 3 on the collision section and 2d − 2 in the unit interior phase space. A finite sequence of transverse reflections also returns only a null set of incoming rays to their original oriented geodesics.</p><p>On the unit sphere, an identity Taylor return of period q requires length kπ and q ≡ (d + 1)k modulo 2. If k is odd, at least d + 1 visits have totally geodesic jets to all orders. Smooth tables support open families of least period q exactly for even q in every dimension, and for odd q ≥ d + 1 in even dimension. All allowed periods above two occur in open hemispheres. A connected real-analytic boundary with the table closure in an open hemisphere excludes identity Taylor returns at every period.</p><p>The proof reduces a formal identity of projective lines to a scalar isometry while preserving its action on the initial two-plane. For each fixed dimension and iterate, computable bounds on the order of contact yield a finite-regularity criterion and a local power-law estimate for near returns in hyperbolic space, off the spherical length resonance and at every excluded spherical period.</p>",
+  "keywords": [
+    "Ivrii conjecture",
+    "hyperbolic billiards",
+    "spherical billiards",
+    "periodic trajectories",
+    "Safarov-Vassiliev conjecture",
+    "specular reflection",
+    "formal power series",
+    "Hausdorff dimension"
+  ],
+  "license": "CC-BY-4.0"
+}

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this preprint if you use its results or accompanying code."
+type: software
+title: "Finite-Order Nondegeneracy and Measure-Zero Periodic Trajectories for Smooth Billiards in Hyperbolic and Spherical Space Forms"
+version: "1.0.0"
+date-released: "2026-12-15"
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+repository-code: "https://github.com/zxcipo753/ivrii-conjecture-hyperbolic-spherical-space-forms"
+license: CC-BY-4.0
