@@ -1,12 +1,15 @@
 # Finite-Order Nondegeneracy and Measure-Zero Periodic Trajectories for Smooth Billiards in Hyperbolic and Spherical Space Forms
 
+
 **Qian Peng and Peiwei Wu** · [Read the paper](main.pdf) · [LaTeX source](main.tex)
+
+First published December 15, 2026. Expanded December 25, 2026. The [archived preprint](https://doi.org/10.5281/zenodo.25226642) predates the unrestricted analytic classification, inertia criterion and least-bound results in this expanded manuscript.
 
 We study regular trajectories of the specular billiard map $B$ in the simply connected spaces of curvature $-1$ and $+1$, in every dimension $d\ge 2$. A regular itinerary consists of transverse first hits with no intervening contact. The periodic flow statements concern trajectories with collisions.
 
-**Hyperbolic space.** On every bounded smooth table, at each regular fixed point of $B^q$, some positive-order derivative of $B^q-\mathrm{id}$ is nonzero. The regular periodic states lie in countable unions of smooth hypersurfaces and have Liouville measure zero. Geodesic balls attain the Hausdorff dimension bounds $2d-3$ on the collision section and $2d-2$ in the unit interior phase space. The line-return condition of Plakhov also holds only on a null set of rays after a positive finite number of transverse reflections.
+**Hyperbolic space.** On every bounded smooth table, at each regular fixed point of $B^q$, some positive-order derivative of $B^q-\mathrm{id}$ is nonzero. The regular periodic states lie in countable unions of smooth hypersurfaces and have Liouville measure zero. Geodesic balls attain the Hausdorff dimension bounds $2d-3$ on the collision section and $2d-2$ in the unit interior phase space. The oriented line-return condition in the hyperbolic analogue of the invisibility problem also holds only on a null set of rays after a positive finite number of transverse reflections.
 
-**The sphere.** An identity Taylor return requires length $k\pi$ and $q\equiv(d+1)k\pmod 2$. For odd $k$, at least $d+1$ visits have totally geodesic boundary jets to all orders.
+**The sphere.** An identity Taylor return requires length $k\pi$ and $q\equiv(d+1)k\pmod 2$. For odd $k$, at least $d+1$ visits, counted with multiplicity, have totally geodesic boundary jets to all orders. These conditions concern a single return. The table below classifies existence as the smooth table varies.
 
 | Least period $q$ | Dimensions admitting an open family on some smooth spherical table |
 | --- | --- |
@@ -15,13 +18,13 @@ We study regular trajectories of the specular billiard map $B$ in the simply con
 
 For every excluded pair, the full regular fixed set of the iterate is null on every smooth table. An odd deformation of a hemisphere realizes period two. All the other allowed periods occur on smooth tables with closure in an open hemisphere and all flights shorter than $\pi$.
 
-**Analytic and convex tables.** If the table closure lies in an open hemisphere, a connected real-analytic boundary hypersurface rules out identity Taylor returns even at resonant lengths. Section 12.2 proves the same conclusion for several real-analytic boundary components.
+**Analytic tables.** Open families on some real-analytic spherical table exist exactly for least periods $q\equiv2\pmod 4$. Their length is $(1+q/2)\pi$. Theorem 12.2 characterizes local identity at a periodic state by a single antipodally invariant, side-exchanging boundary component and erasure of adjacent equal projective contacts. It also shows that a Taylor identity for a multiple forces local identity for the least period. A hemisphere, for example, has an identity fourth iterate and least period two. If the closure of a table lies in an open hemisphere, analyticity of all boundary components excludes every identity Taylor return.
 
-On the sphere, an everywhere positive definite outward second fundamental form gives finite-order nondegeneracy and nullity at every length. For smooth weakly convex tables with no relatively open totally geodesic piece, the regular periodic set is still null. Section 14 gives a strictly geodesically convex example in an open hemisphere with an isolated identity Taylor return.
+**Curvature.** Proposition 14.1 pairs the inertia indices at the impacts. More than half the principal curvatures positive at each visit suffice for finite-order nondegeneracy, even at resonant lengths. Smooth weakly convex tables without relatively open totally geodesic faces have a null regular periodic set. A strictly geodesically convex example in Section 14.5 has an isolated identity Taylor return.
 
-**Uniform order.** Appendix A gives computable order bounds in hyperbolic space, off the spherical resonance, and at every excluded spherical period. For spherical tables with everywhere positive definite second fundamental form, the bound $N_{\mathbb S}^{\mathrm{conv}}(d,q)$ also covers $L_q\in\pi\mathbb Z$. With the applicable bound $N$, a $C^{N+1}$ boundary suffices for the given iterate. The measure of states with return distance at most $\epsilon$ is $O_K(\epsilon^{1/N})$ on compact subsets $K$ of the corresponding regular domain.
+**Uniform order.** Theorem D provides computable upper bounds in hyperbolic space, off spherical length resonance or at excluded smooth periods, for everywhere positive definite spherical second forms, and when the indices at the visits fail the pairing test. With the applicable bound $N$, a $C^{N+1}$ boundary suffices. Near returns of distance at most $\epsilon$ have measure $O_K(\epsilon^{1/N})$ on the compact sets specified there. Appendix A.4 gives algorithms for the least positive bounds in the first, second and fourth regimes. For two reflections the least positive bound is one in all four.
 
-The related [Euclidean preprint](https://doi.org/10.5281/zenodo.25222946) develops the incidence method for affine lines.
+The related [Euclidean preprint](https://doi.org/10.5281/zenodo.25514663) develops the incidence method for affine lines.
 
 ## Build and verify
 
@@ -34,7 +37,11 @@ python3 -O -I -W error -B verify.py
 
 [verify.py](verify.py) runs offline using the Python standard library. Exact checks include optical incidence, a cubic norm computed by a multiplication determinant, conic advances, discriminants, curvature commutators and a cap second form. Numerical examples sample deformed hemispheres, folded sectors, orthants and geodesic balls. The sector tests sample cutoff margins along the arcs. The continuous first-hit argument is in Section 13.
 
+Additional checks enumerate noncrossing pairings through eight pairs, test inertia constraints and two-reflection derivatives, and search numerically for the first hits of the analytic examples and nearby trajectories. Floating-point sampling cannot certify clearance of an entire arc.
+
 The paper proves the field induction, the existence of the four valuation sign choices, the measure conclusions and termination of the order search. The script tests bounded combinations of those signs and selected local jet conditions. It does not construct or decide the full jet systems or compute the order bounds.
+
+Separate Lean 4 work certifies specific algebraic identities and conditional deductions. The abstract path reduction assumes the geometric obstructions to a surviving first letter. The proof of those obstructions, Theorem 12.2, Proposition 14.1 and the least-bound results are analytic. No Lean installation is needed to use this package.
 
 ## Citation and license
 

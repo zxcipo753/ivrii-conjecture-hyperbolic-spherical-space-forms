@@ -40,29 +40,30 @@
 \hyphenation{Antigravity}
 \title{Finite-Order Nondegeneracy and Measure-Zero Periodic Trajectories for Smooth Billiards in Hyperbolic and Spherical Space Forms}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
-\date{December 15, 2026}
+\date{December 15, 2026; expanded December 25, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For smooth bounded billiards in hyperbolic space, every regular periodic
-return differs from the identity at some finite Taylor order. The periodic
-set has measure zero, with sharp Hausdorff dimension bounds \(2d-3\) on the
-collision section and \(2d-2\) in the unit interior phase space. We also
-obtain nullity for rays returning to their oriented geodesic after reflection.
-On the sphere an identity Taylor return of period \(q\) requires length
-\(k\pi\) and \(q\equiv(d+1)k\bmod 2\). For odd \(k\) at least \(d+1\) visits
-have totally geodesic boundary jets of every order. Open families of least
-period \(q\) occur exactly for even \(q\), and for odd \(q\ge d+1\) in even
-dimension. For tables with closure in an open hemisphere, a connected
-real-analytic boundary hypersurface excludes identity Taylor returns.
-The conclusion extends to several real-analytic boundary components.
-The proof reduces a formal identity on projective lines to a scalar
-isometry while retaining its action on geodesic frames. In hyperbolic
-space a computable order bound depends only on dimension and period.
-On the sphere we obtain such bounds off resonance, at excluded periods,
-and at all lengths when the second fundamental form is positive definite everywhere.
+For every bounded smooth billiard in \(\mathbb H^d\), \(d\ge2\), and
+every \(q\ge1\), the \(q\)-th collision iterate differs from the identity
+at some finite Taylor order at each regular fixed point. The regular
+periodic set is null, with sharp Hausdorff dimension bounds \(2d-3\)
+on the section and \(2d-2\) in the flow.
+
+On \(\mathbb S^d\) an identity Taylor return requires length \(k\pi\)
+and \(q\equiv(d+1)k\pmod 2\). For odd \(k\) at least \(d+1\) visits
+have totally geodesic jets. Smooth tables admit open families of
+least period \(q\) exactly for even \(q\), and for odd \(q\ge d+1\)
+in even dimension. For real-analytic tables the exact list in every
+dimension is \(q\equiv2\pmod4\), with length \((1+q/2)\pi\).
+Such a family visits a single antipodally invariant component on
+which the antipodal map exchanges sides. In particular none occurs
+in an open hemisphere. The proof reduces a formal identity on
+geodesics to a scalar action on their frames. We also obtain
+computable order bounds, including a test using the inertia of
+the second forms at the impacts.
 \end{abstract}
 
 \section*{Introduction}
@@ -88,11 +89,17 @@ finite-order tests is essential. Callis constructs Euclidean examples
 of arbitrarily high finite order. For period three the Euclidean
 results include those of Rychlik, Wojtkowski and
 Vorobets~\cite{Rychlik,Wojtkowski,Vorobets}. Glutsyuk and
-Kudryashov~\cite{GK} exclude open families of planar quadrilaterals.
+Kudryashov~\cite[Theorem~2]{GK} proved nullity for planar quadrilaterals
+with piecewise \(C^4\) boundary.
 For surfaces of constant curvature, Blumen, Kim, Nance and
-Zharnitsky~\cite{BKNZ} proved hyperbolic nullity for triangles and
-revisited Baryshnikov's spherical three-period result. The spherical
-octant in that work anticipates one of the two parity classes below.
+Zharnitsky~\cite[Theorems~1 and~2]{BKNZ} proved hyperbolic nullity
+for triangles and gave a proof of Baryshnikov's spherical
+three-period result. Their octant illustrates the importance of
+great-circle arcs. In the analytic case a different mechanism
+survives: a ray can return to the same projective contact by
+traveling to its antipode. We show below that six reflections, of total
+length \(4\pi\), give the first possible open family of least
+period greater than two on an analytic spherical table.
 
 Fierobe~\cite{Fierobe} constructed projective polygons with open
 periodic families of period three and of arbitrarily large even
@@ -103,10 +110,11 @@ in the Euclidean and hyperbolic planes and deduces scalar monodromy
 \(\pm I\) on \(\mathbb S^2\). Remark~5.32 there gives the determinant
 parity in arbitrary dimension, and Theorem~5.33 gives lengths
 \(0\) and \(\pi\) modulo \(2\pi\) for \(+I\) and \(-I\), respectively,
-in the definite spherical case. The companion
-works~\cite{GonzalezHigher,GonzalezSpectrum} include metric polytopes
-with product \(-I\) and least period \(d+1+2r\) for every \(r\ge0\)
-under an all-facets convention.
+in the definite spherical case. For higher-dimensional polytopes
+see~\cite{GonzalezHigher}. The suspension construction
+in~\cite[The full negative-monodromy metric ray]{GonzalezSpectrum}
+gives product \(-I\) and least period \(d+1+2r\) for every
+\(r\ge0\) under an all-facets convention.
 
 For smooth mirrors the tangent hyperplanes move with the ray.
 Theorem~\ref{thm:path} reduces an identity to all orders at a single
@@ -115,8 +123,19 @@ which visits can contribute to the fixed product. Our examples prescribe
 only the patches visited by an itinerary and smooth the rest of the
 boundary.
 
+A geometric precedent for the interchange of two reflections is
+Glutsyuk's classification of commuting nested strictly convex
+\(C^2\) billiards in dimension at least three
+\cite[Theorem~1.7]{Commute}. His local caustic theorem
+\cite[Theorem~1.10]{Commute} assumes nondegenerate second forms
+on the reflecting germ and the incoming caustic. Here even the
+divisor carried across a reflection can be a family of lines
+through a center of codimension two. We have to recognize such
+families and allow degenerate second forms.
+
 We build on the formal incidence method of the Euclidean
-companion~\cite{PW}. There a formal identity on oriented lines has zero
+companion~\cite[Theorem~B]{PW}. There a transverse formal identity
+in all oriented-line variables, allowing a fixed final isometry, has zero
 signed optical action. On the sphere a positive action can be invisible
 even on a complete oriented frame. A second difficulty arises in the
 hyperbolic case. A square-class norm across a quadric power can acquire
@@ -174,7 +193,8 @@ zero there.
 The first two conclusions give the hyperbolic analogues of the
 Safarov--Vassiliev and Ivrii conjectures. The last concerns the
 line-return condition in the invisibility problem of
-Plakhov~\cite{Plakhov}. Consecutive reflections in that assertion are
+Plakhov~\cite[Chapter~8]{Plakhov}. We test equality of oriented
+geodesics without imposing an additional escape condition. Consecutive reflections in that assertion are
 separated by positive flights. No convexity condition is imposed.
 
 \begin{mainthm}[Spherical space]\label{thm:S}
@@ -205,20 +225,38 @@ iterate are finite-order nondegenerate and its fixed set is null.
 For every allowed \(q>2\) one may take the closure of the table in an
 open hemisphere. For \(q=2\) there are nonalgebraic examples with
 no totally geodesic boundary patch.
-\item If \(\Omega\) has a connected real-analytic boundary hypersurface
-and \(\overline\Omega\) is contained in an open hemisphere,
-every regular return is finite-order nondegenerate, including those
-satisfying \eqref{eq:res}. The entire regular periodic set has the
-covers, nullity and bounds of Theorem~\ref{thm:H}.
+\item If every boundary component is real analytic and
+\(\overline\Omega\) lies in an open hemisphere, every regular return
+is finite-order nondegenerate, even at resonance. The entire regular
+periodic set has the covers, nullity and bounds of Theorem~\ref{thm:H}.
+\item Among tables with real-analytic boundary, without any hemisphere
+restriction, an open family of least period \(q\) exists exactly when
+\[
+                   q\equiv2\pmod4 .
+\]
+At every such state \(L_q=(1+q/2)\pi\). All the contacts lie on
+one antipodally invariant component whose complementary sides are
+exchanged by the antipodal map. At any regular periodic state, a
+Taylor identity for any iterate implies a local identity for the
+least period. Consequently the strata of excluded \emph{least}
+periods have the covers, nullity and dimension bounds of
+Theorem~\ref{thm:H}.
 \end{enumerate}
 \end{mainthm}
 
-Corollary~\ref{cor:analytic} extends part~(3) to several real-analytic
-boundary components. Convexity gives a different obstruction, with no
-analyticity hypothesis. If the second fundamental form with outward
-normal is everywhere positive definite, every regular periodic return
-is finite-order nondegenerate, even at \(L_q\in\pi\mathbb Z\), and the
-regular periodic set is null (Proposition~\ref{prop:convex}).
+Part~(1) tests an individual return. Parts~(2) and~(4) concern
+existence as the table varies. The least period matters
+in part~(4), since even the fourth iterate on a hemisphere is an identity. Theorem~\ref{thm:pair}
+gives an exact test on a given analytic itinerary. Erasing equal
+projective contacts in pairs cuts the orbit into circuits, each
+traveling once around a projective line. Their number determines
+the length.
+
+Convexity gives another obstruction. If the outward second form
+is positive definite, every regular periodic return has finite order
+of contact with the identity, even at resonance. A more general
+test pairs the positive and negative indices of the second forms
+at individual visits (Proposition~\ref{prop:inertia}).
 For weakly convex tables, nullity still holds in the absence of a
 relatively open totally geodesic piece. This includes strictly
 geodesically convex tables in an open hemisphere
@@ -272,6 +310,7 @@ space and \(e^{\pm iL}\) on the sphere. Thus an identity Taylor return
 forces \(L=0\) in the former case and \(L\in\pi\mathbb Z\) in the latter.
 \end{mainthm}
 
+\newpage
 \begin{mainthm}[Uniform order]\label{thm:order}
 For each \(d\ge2\) and \(q\ge1\) the first nonzero order of the return
 difference at a regular fixed point of \(B^q\) has the following
@@ -283,8 +322,13 @@ or if \((d,q)\) is excluded by Theorem~\ref{thm:S}\,(2).
 \item \(N_{\mathbb S}^{\mathrm{conv}}(d,q)\) on the sphere at all
 lengths if the outward second fundamental form is everywhere
 positive definite.
+\item \(N_{\mathbb S}^{\mathrm{ind}}(d,q)\) at all spherical lengths
+when the second forms at the visits admit no partition satisfying
+\eqref{eq:match}. In particular it suffices that more than half
+the principal curvatures be positive at each visit.
 \end{itemize}
-With the corresponding bound \(N\), a \(C^{N+1}\) boundary suffices for
+The least positive uniform bounds are also computable
+in the first, second and fourth cases. With the corresponding bound \(N\), a \(C^{N+1}\) boundary suffices for
 this conclusion and for nullity at the specified iterate. On any compact
 subset \(K\) of the corresponding regular domain,
 \[
@@ -292,11 +336,18 @@ subset \(K\) of the corresponding regular domain,
      =O_K(\epsilon^{1/N})\qquad(\epsilon\downarrow0).
 \]
 Here \(\mu\) is section measure and the distance is any smooth Riemannian
-distance. Only the second bound for an allowed spherical pair requires
-\(K\subset L_q^{-1}(\mathbb R\setminus\pi\mathbb Z)\).
+distance. In the second case for an allowed spherical pair take
+\(K\subset L_q^{-1}(\mathbb R\setminus\pi\mathbb Z)\). In the
+last case require failure of \eqref{eq:match} at all fixed points
+in \(K\).
 \end{mainthm}
 
 \subsection*{Organization of the proof}
+
+For the geometric applications one can go directly from
+Theorem~\ref{thm:path} to Section~\ref{sec:12}. We give the
+formal proof in detail because a hyperbolic quadric can defeat
+the norm test for a single reflection block.
 
 Sections~\ref{sec:1}--\ref{sec:2} describe frames and interchanges.
 Closing a nonempty reduced word would recover its first contact from the
@@ -307,8 +358,12 @@ classification~\cite{GlutsyukIntegral} in the active plane. For
 nonalgebraic mirrors Section~\ref{sec:8} varies an intervening contact
 and specializes both choices to tangency. The field descents of
 Section~\ref{sec:9} allow a joint induction in Section~\ref{sec:10},
-whose first three assertions suffice to close the argument in
-Section~\ref{sec:11}. Sections~\ref{sec:12}--\ref{sec:14} treat physical
+whose first and third assertions close the argument in
+Section~\ref{sec:11}. The necessary incidence arguments are included here. Apart from standard field theory, algebraic
+geometry and formal series, its external classification input
+is the published complex billiard theorem used in
+Section~\ref{sub:3:4}. The alternative argument in
+Section~\ref{sec:11} uses the Euclidean companion directly. Sections~\ref{sec:12}--\ref{sec:14} treat physical
 returns, examples and convexity. Appendix~\ref{sec:A} proves
 Theorem~\ref{thm:order}.
 
@@ -965,20 +1020,30 @@ would be algebraic. A generic full line projects isomorphically to its active li
 covectors are pulled back from the quotient. There are three possible metrics on its dual,
 positive definite, index one, or positive semidefinite of corank one.
 
-For clarity, the active integrability input is the following. On the active plane, unit sphere
-or hyperbolic plane, a polynomial invariant of geodesic motion and reflection on the curve is
-constant on the generic unit-speed shell. For an algebraic nonquadric, complexify an arc at a
-smooth nonisotropic point of nonzero curvature. The invariants used below extend to polynomial
-integrals on the whole complex tangent bundle, by homogenization described below. A
-nonconstant such integral would make this complex billiard confocal by \cite[Definition~1.30
-and Theorem~1.36]{GlutsyukIntegral}, forcing its nongeodesic arc to lie on a conic. For a
+\paragraph{The external integrability input.}
+We use the following single-arc consequence of
+\cite[Definition~1.30 and Theorem~1.36]{GlutsyukIntegral}.
+On the complexified plane, sphere or hyperbolic plane, let a function
+on the entire tangent bundle be polynomial in velocity, invariant
+under translations along complex geodesics and invariant under
+reflection along a holomorphic arc with nonisotropic tangents.
+If the arc is nongeodesic and the function is nonconstant on the
+unit shell, the arc lies on a conic. Indeed the one arc is a complex
+billiard in that definition, and confocality gives the assertion.
+For our algebraic nonquadric we take a smooth complex patch of
+nonzero curvature with nonisotropic tangent. The polynomial
+extensions below use the area bivector or the affine line moments,
+so are translation invariant. Reflection on the unit shell extends
+by parity and homogenization to every nonzero squared speed and
+then by polynomiality to the null vectors. A conic containing
+the patch would contain the irreducible curve. Thus the unit-shell
+invariants used below are constant. For a
 nonalgebraic label this constancy follows directly. The derivative of the integral on a moving
 tangent ray vanishes. The base motion is along the geodesic to first order and the direction
 change is reversed by reflection. Thus the value is constant on the tangent germ. Its
 unoriented lines are dominant, and the oriented lift at unit speed is irreducible (unit
 direction and offset, or a unit normal quadric) and finite over a dense chart of lines.
-Therefore the value is constant throughout. No theorem on smooth globally integrable tables is
-being used.
+Therefore the value is constant throughout.
 
 We explain why passive coordinates cannot give a pair of factors exchanged by reflection.
 
@@ -1723,7 +1788,7 @@ Allowing a nonzero offset in \eqref{eq:14} permits two confocal factors.
 
 We first give the field hypotheses under which the required stronger conclusion holds. A
 suffix \(U\) starts at the line just after a power \(B^n\). Write \(K\) at that shared cut and
-\(E_U\) for the suffix field. Suppose the following shorter-word properties hold.
+\(E_U\) for the suffix field. Suppose the following field conditions hold.
 
 \begin{itemize}
 \item \(H_B/K\) stays quadratic over \(E_U\).
@@ -1736,8 +1801,10 @@ kernel on the ray just after the subset into that remaining field is again spann
 available quadrics.
 \end{itemize}
 
-Only subsets of one or two quadrics will be needed. The hypotheses are obtained in
-Section~\ref{sec:10} using shorter assertions only. The function \(b\) below is from the
+Only subsets of one or two quadrics will be needed. In
+Section~\ref{sec:10} the first hypothesis uses the end degree,
+already known at the length under consideration. The other
+hypotheses concern strictly shorter words. The function \(b\) below is from the
 \emph{last line of the suffix}, including the constant case, so in particular lies in the
 remaining field for every such ordering.
 
@@ -1783,6 +1850,11 @@ there can be just one other, necessarily of the form
  \end{split}
 \end{equation}
 In particular the number of distinct summands is one or two.
+In either case \eqref{eq:19} singles out the old tangent divisor
+at the input. At the output, a norm supported on quadrics could
+see the orbit of that divisor only at its original index. The two
+norms use different involutions, and their parity requirements
+are incompatible.
 
 Suppose first \(\nu=d_C\) alone. Move \(C^m\), \(m\ne0\), to the front. Its ordered field
 contains \(c_0\). Norm \eqref{eq:19} at the \emph{output} of this power. Since \(b\) belongs
@@ -2217,12 +2289,46 @@ hyperplane through \(Q\), since then their normals would be constant whereas the
 general section of the dual of \(M\) has more than one point. This last assertion follows by
 dimension, or by degree and generic reducedness for a nonlinear dual curve. Thus one may
 choose a transverse component even if the \(A\) jets have algebraic identifications. The
-height and relative basis over position retain full independence in residue, hence over the
-middle expansions.
+following check distinguishes the two specializations.
+
+\paragraph{The coefficient field at grazing.}
+In the algebraic case the coefficient field is over the function
+field of \(\mathcal T_M\), of dimension \(2m-1\).
+The ordered contacts before specialization have dimension \(2m\).
+On this divisor take a free affine height on the line for \(Q\),
+and over its position take a relative transcendence basis of
+\(J_A/\mathbb C(Q)\), independent of the tangent data. Choose a
+transverse algebraic determination as above. Equivalently one can
+first choose the individual \(A\) data and then a component of
+the viewing directions transverse to its hyperplane. For a finite
+jet truncation of dimension \(h\) containing position and first
+derivatives, the residue dimension is
+\[
+                 (2m-1)+1+h-(m+1)=h+m-1 .
+\]
+These residue parameters lift by transverse intersection. The
+marked incidence angle at \(M\), of positive order one in \(w\),
+adds the missing dimension. Indeed reduce a relation in the lifted
+parameters and the angle after removing its lowest angle power.
+We obtain \(h+m\), the dimension of the free incidence over the
+ordered contacts. Hence there is no extra relation, by regularity
+of the incidence over a general line. Every proposed relation
+occurs on some such truncation. In the nonalgebraic case use
+Section~\ref{sub:8:1} for the two near positions, choosing the same
+height and relative basis independently over the tangent data
+and background. In both cases the basis stays independent even
+over series with coefficients algebraic over the middle tangent
+data (including the retained background), by taking lowest orders.
 
 The limiting \(Q'\) cannot have rank \(m-1\) since the grazing conormal would then have a mark
 of that rank, whereas its mark \(P\) on \(M\) has rank \(m\). In rank \(m\) tangency would
 restore the very graph of \(M\) by Section~\ref{sub:8:1}, since the mark would be \(P\).
+In fact even equality \(Q'_0=P\) forces this conclusion. In a common
+affine chart choose \(m\) position coordinates with invertible
+tangential minor on the divisor. Differentiate the common last
+coordinate with the inverse minor to recover its gradient, then
+repeat for every derivative. Both recentered graphs are therefore
+the same and the line is tangent to both.
 Either near solution would have coefficients from the middle data alone. The independent input
 basis would then stay independent even after adjoining this solution, contradicting its
 transcendence over the middle and algebraicity after adjoining the input basis. Thus \(Q'_0\ne
@@ -2241,15 +2347,20 @@ drop would mark the grazing conormal by \(Q_0\). The entire recentered graphs th
 Pull \eqref{eq:24} to the cover. The rank stays constant there since no nonzero member is the
 grazing conormal. The same rational rule now gives a single subbundle invariant under
 \(T^{2n}\), hence under \(T\). In particular a \emph{single reflection} of \(M\) takes this
-subspace of covectors to a rank-one subspace marking the continued \(A\) graph. The rank
+subspace of covectors to a space whose nonzero
+members are rank-one tensors with a common point factor on the
+continued \(A\) graph. The rank
 identities hold at the generic single incidence, and subbundle equality holds for the actual
 recentered graphs.
 
 \subsection{Two nonalgebraic marks with finite-dimensional end data}\label{sub:8:4}
 
 Assume \(M\) nonalgebraic and \(h_A=\operatorname{trdeg}_{\mathbb C}J_A<\infty\). By
-\eqref{eq:23} \(h_B=h_A\). We detail the meromorphic step because a square after a
-one-variable Puiseux substitution gives no divisibility at a joint tangency.
+\eqref{eq:23} \(h_B=h_A\). The issue is to obtain a square in the fraction field of the
+joint formal ring. For example, \(a^2+w\) has a square root over
+\(\mathbb C((a))[[w]]\) but has odd order at its own prime in
+\(\mathbb C[[a,w]]\). We use the completion only to verify an
+equation for a meromorphic function already on the joint cover.
 
 On the common line \(L\) put the \(M\) mark at generic grazing and set \(E^0=H_M^0 G_0\) in
 residue, with the tangent field \(H_M^0\) and background joined as in Section~\ref{sub:8:1}. Take
@@ -2289,37 +2400,92 @@ with enlarged algebraically closed coefficients \(C'\). The specialization of th
 for \(Q'\) is meromorphic in \(R\). To check denominators and coefficients, use the injection
 \(R\to k_1[[\nu]]\) fixing \(\theta\) and lifting the prescribed simple residue root.
 Injectivity follows in the free basis \(1,a\), independent modulo \(\nu\) over the fraction
-field in \(\theta\) because \(D_A(L_-(\theta,0))\) is a smooth parameter. On the divisor
-\(\nu=0\), varying \(a\) restores the lost dimension of the \(A\) incidence. Indeed at the
-closed center finite jet truncations of dimensions \(h'_A,h'_M\) and background of dimension
-\(g_0\) including the ray have dimension
+field in \(\theta\) because \(D_A(L_-(\theta,0))\) is a smooth parameter. We spell out which data are independent in the two fields.
+At the double tangency take finite jet truncations of dimensions
+\(h'_A,h'_M\), including first derivatives, and background of
+dimension \(g_0\), including its ray. The two tangent incidences
+each dominate ray space. Their joint dimension with the background
+at the center is
 \[
  (h'_A+m-1)+(h'_M+m-1)+g_0-4m .
 \]
-The rational incidence angles have independent initial forms, units times \(a,w\). The first
-adds one dimension on this divisor, and the second restores the full dimension off it, by
-taking lowest homogeneous terms. Thus the relative bases of \(G_0\) and the transverse \(A\)
-incidence are jointly independent over the translated \(M\) tangent data in \(k_1\). They stay
-independent over \(H,H'\) in \(k_1((\nu))\) by the lowest-order argument, since the two near
-marks have coefficients in those tangent data. The possible algebraic identifications with
-\(G_0\) are the ones allowed in forming \(E^0\). This is exactly the coefficient-field test of
-\cite[Section~15.5]{PW}. In particular the Laurent identities just proved transfer to this
-injection.
+Work first on \(\nu=0\). Lifts of independent center entries stay
+independent by reduction to the center. The \(A\) angle, a unit
+times \(a\), adds one more independent entry by lowest order.
+This attains the sum of the dimensions of the translated \(M\)
+tangent data, the relative background basis and the relative
+\emph{transverse} \(A\) basis, namely
+\[
+ (h'_M+m-1)+(g_0-2m)+(h'_A-m).
+\]
+Thus those two relative bases are jointly independent over the
+translated \(M\) tangent field in \(k_1\). Enlarge the truncations
+to include any entries in a proposed relation. In \(k_1((\nu))\)
+the two near \(M\) contacts realize the independent pair by
+Section~\ref{sub:8:1}, with coefficients in the translated tangent
+field. Taking lowest \(\nu\)-orders keeps the two relative bases
+independent over this pair. The algebraic identifications of
+\(G_0\) at the residue are among those allowed in forming \(E^0\).
+This proves the coefficient-field test of \cite[Section~15.5]{PW}.
 
-Prepare the given \(A\) equation along \(L_+\) as a monic quadratic in a contact coordinate.
-Its discriminant is a unit times \(D_A(L_+)\). The meromorphic \(Q'\) satisfies this
-\emph{polynomial} in \(k_1((\nu))\) since it is the unique transverse lift from the chosen
-root over \(k_1\). So it satisfies it in \(\operatorname{Frac}R\). This reasoning avoids
-evaluating a formal graph at a pole. Units have square roots and \(R\) is integrally closed,
-whence
+\begin{lemma}[Recentering at the common contact]\label{lem:recenter}
+The contact coordinate of \(Q'\) lies in \(\operatorname{Frac}R\)
+and satisfies there the prepared quadratic of the given \(A\)
+graph along \(L_+\).
+\end{lemma}
+\begin{proof}
+Use an affine contact coordinate \(s\) centered at the double
+tangency, and write the graph equation on a variable line as
+\(F(L,s)=U(L,s)p(L,s)\) with \(U\) a unit and \(p\) monic of
+degree two in \(s\). Let \(R_0=R/(\nu)\). In \(R_0\) the lines
+agree at \(L_*\), with selected contact \(s_*\). Both the line
+increments from the closed center and \(s_*\) lie in the maximal
+ideal of \(R_0\). Thus the substitution
+\[
+                  L=L_*+\Delta,\qquad s=s_*+u
+\]
+is defined in the complete ring \(R_0[[\Delta,u]]\). It preserves
+the factorization and the unit. The left side is exactly the
+equation with the translated graph jets, by Taylor composition.
+Only now extend coefficients to \(k_1\). The derivative
+\(p_s(L_*,s_*)\) is nonzero there, since the discriminant on
+this divisor is a unit times \(a^2\). Substituting either line
+increment in \(\nu k_1[[\nu]]\) gives a unique lift with
+\(u\in\nu k_1[[\nu]]\), the same for the translated equation
+and the polynomial.
+
+Write the switched coordinate rationally as a quotient in finitely
+many chart entries of \(H,H',G_0,J_A\). Substitute the near
+contacts, the translated background and the selected input root
+in \(R\). After the injection into \(k_1[[\nu]]\) these entries
+are precisely those in the transverse Laurent calculation. For
+the input this follows from the lift just proved, and for the
+middle from Taylor composition at the marked contact. The
+independence above and freeness of the input incidence preserve
+the nonzero denominator in \(k_1((\nu))\), hence in \(R\).
+The transverse switch on the same recentered graph gives the
+unique lift for the output. Consequently the quotient solves
+\(p(L_+,s)=0\) in \(k_1((\nu))\), and injectivity gives the
+polynomial identity in \(\operatorname{Frac}R\).
+\end{proof}
+
+The discriminant is a unit times \(D_A(L_+)\). Units have square
+roots and \(R\) is regular, hence integrally closed. We obtain
 \[
                          D_A(L_+)=h^2,\qquad h\in R .
 \]
-On \(w=0\) one has \(h=\pm a\), so \(h\) is a smooth prime different from \(w\). The Jacobian
-to the output ray is \(aw\) times a unit by the two input covers and preservation of local
-symplectic volume. Differentiating the square forces \(h\) associated to \(a\). Thus on the
-single \(M\) cover \(T^2\) preserves the ideal of the \(A\) discriminant, and by \eqref{eq:26}
-so does \(T\).
+To descend the identity write
+\(S= C'[[\theta,\nu]]\), so that \(R=S\oplus aS\) and
+\(D_A(L_+)\in S\). Write \(h=h_0+a h_1\). Modulo \(\nu\) the two
+rays agree, so \(h=\pm a\) there since \(R/(\nu)\) is a domain.
+Thus \(h_1\) is a unit. Comparing the coefficient of \(a\) gives
+\(2h_0h_1=0\), whence
+\[
+               D_A(L_+)=D_A(L_-)h_1^2\quad\text{in } S .
+\]
+This is the two-sheet descent of \cite[Section~15.5]{PW}.
+Now \(T^2\) preserves the ideal of the \(A\) discriminant on the
+single \(M\) cover, and by \eqref{eq:26} so does \(T\).
 
 Two consequences follow. At the joint tangency the two conormals pair to zero symplectically,
 by differentiating in \(w\). This pairing is proportional to the determinant of the two marks
@@ -2331,11 +2497,22 @@ to exclude any missing component.
 
 \subsection{A common flag}\label{sub:8:5}
 
-If no independent flags can be chosen, the marked point and hyperplane are a single rational
-flag on line space. All independent bases and all conjugate choices were allowed. Both
-first-jet incidences are therefore birational to line space after adjoining the tangent
-direction. Their first derivatives are algebraic over position and further graph derivatives
-follow by separable differentiation. The labels coincide and have dimension \(d\).
+Suppose no choice gives linearly independent conormals. Proportional
+decomposable conormals recover the same projective point and
+hyperplane. Normalize both in affine charts over the generic line
+field \(K\). Over \(\overline K\) take the two tangent incidences
+with independent relative transcendence bases. Their relative
+algebraic closures in a common overfield intersect in \(\overline K\)
+by independence. Thus every common normalized coordinate is
+algebraic over \(K\). Keeping one flag fixed, we can choose any
+conjugate of the other, so every coordinate belongs to \(K\).
+This is a single rational flag. Its point, tangent hyperplane
+and line recover each first-jet tangent incidence. Subtracting
+the \(m-1\) free tangent slopes from \(2m\) gives dimension
+\(m+1=d\) for the first jets. Position already has that dimension,
+so first derivatives are algebraic over position. The graph
+derivations have prescribed values there and extend uniquely by
+separability. Thus both labels coincide, including higher jets.
 
 The hyperplane distribution on rays defined by the rational flag is integrable. Actual tangent
 hypersurfaces give integral leaves through generic rays, so the bracket obstruction vanishes
@@ -2344,9 +2521,19 @@ necessarily zero since tangent, and formal flows give coordinates with distribut
 dz\), \(z=0\) the \(M\) tangent leaf. Apply Section~\ref{sub:8:1} to \eqref{eq:25} at tangency
 of \(A\). The output conormal is decomposable. To exclude rank \(m-1\), use the near \(M\)
 choices on \(z=w^2\), which impose no further condition since the \(A\) tangent data are
-rational on the input ray. The image leaves parametrized by \(x\mapsto T^2(x,w)\) on rays
-remain immersive at zero and their projective conormal marks specialize to the original rank
-\(m\) mark there. The nonzero minor persists generically. Thus the output graph jets are
+rational on the input ray. Write \(Y(x,w)=\pi T^2(x,w)\), with \(\pi\) the projection to
+rays. At \(w=0\) this parametrizes the original leaf immersively.
+Maximal minors of \(D_xY\) give its projective conormal, regular
+near zero. Normalize a nonzero column of its rank-one tensor
+to obtain its affine point factor \(p(x,w)\). At zero this is
+the contact on \(M\), of rank \(m\). For suitable index sets
+\(I,J\) of size \(m\) we therefore have
+\[
+              \det\big(\partial_{x_J}p_I(x,w)\big)
+               =\det\big(\partial_{x_J}p_I(x,0)\big)+O(w),
+\]
+with nonzero constant term, excluding rank \(m-1\) generically.
+Thus the output graph jets are
 regular in this tangency specialization and the ray is tangent. The rational flag identities
 hold there by clearing line denominators and eliminating a direction component with nonzero
 normal entry. The output ray is generic. Hence \(T^2\) preserves the distribution and so does
@@ -3004,11 +3191,33 @@ and disjointness at an empty middle was just checked. We describe the order of p
 explicitly. At length \(N\) first prove 1 by shorter assertions. Prove 2 using the separate
 end groups at length \(N-1\) and computations internal to the middle of length at most
 \(N-2\). Then 3 follows by base change. Prove 4 using 2--3 through the current length and
-shorter kernels. Finally prove 5 using all the preceding results and shorter kernels. In using
+shorter kernels. Finally prove 5 using all the preceding results and shorter kernels. The point of the two kernels is the difference between discarding
+a ray and discarding a mark. Two distinct roots of a cubic already
+kill its sign on the marked sheet. That sign cannot come from the
+other ray, as the transfer lemma shows. In using
 Section~\ref{sec:7} at this last step, full degree for the \emph{first} power uses
 assertion~3, already proved at the current length. All the suffix assumptions are shorter.
 This is the order of
 \cite[Sections~12--13 and~18]{PW} with the stronger path hypothesis at the norm step.
+
+For reference, the three exceptional calculations use the
+following lengths. A retained splitting field is compared with
+each step of the indicated interval, including its last step.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Calculation & In assertion 2 & In assertions 4 and 5 \\
+\midrule
+Repeated cubic & 1--3 on the middle, length at most \(N-2\) &
+1--3 through \(N\), kernel 4 on the suffix \\
+Ordered quartic pair & residual comparisons inside the middle &
+2--3 through \(N\), kernel 4 below \(N\) \\
+Quadric power & 3 and 5 inside the middle &
+3 through \(N\), kernel 5 below \(N\) \\
+\bottomrule
+\end{tabularx}
+\end{center}
 
 \subsection{Freeness}\label{sub:10:2}
 
@@ -3314,7 +3523,7 @@ fixes. It follows that \(h\ge d+1\). In particular, an odd \(q\)
 requires even \(d\), odd \(k\) and \(q\ge d+1\). This excludes even
 a single identity Taylor return in all the forbidden cases.
 
-\subsection{The one-label obstruction and analytic boundaries}\label{sub:analytic}
+\subsection{The one-label obstruction}\label{sub:analytic}
 
 \begin{proposition}\label{prop:one}
 Suppose all the visits of a spherical orbit have a single nonlinear
@@ -3336,84 +3545,180 @@ one nonzero power. Both alternatives contradict the empty word in
 Theorem~\ref{thm:path}.
 \end{proof}
 
-Suppose \(\overline\Omega\) lies in an open hemisphere. Each flight has
-length strictly between zero and \(\pi\), since an antipodal pair cannot
-be in that hemisphere. Projectivization is injective on the closure.
-A connected real-analytic boundary hypersurface there has a single
-label. Indeed in a common affine
-chart choose a graph axis transverse at all the finitely many visits.
-Every polynomial identity involving the jets up to a given order holds
-on a neighborhood if it holds formally there, by analyticity. Upon
-clearing powers of the normal component along the chosen axis, the
-graph derivatives are analytic expressions in the embedded boundary
-jets. The identity extends across the exceptional coordinate set by
-analytic continuation on the connected boundary. Reversing the roles
-of the visits gives equality of the ideals. A linear label would make
-the whole boundary an open and closed subset of a great hypersphere,
-by the same continuation and compactness. This is impossible in the
-hemisphere. Proposition~\ref{prop:one} applies to every iterate, for
-both parities of \(k\). In particular the even-\(k\) conclusion uses
-the marked word, beyond the determinant condition.
+A connected analytic component has one label. For a fixed finite
+set of visits choose an affine chart and graph axis valid at each.
+After clearing powers of the chart and normal denominators, each
+polynomial relation of the local jets becomes an analytic identity
+on the component, hence continues to all visits. Thus
+Proposition~\ref{prop:one} already treats connected analytic
+boundaries in an open hemisphere: no two consecutive contacts can
+be antipodal there, and an analytic great-hyperplane patch would
+extend to a whole great hypersphere.
 
-\begin{corollary}\label{cor:analytic}
-If a smooth spherical table has closure in an open hemisphere
-and every boundary component is a real-analytic hypersurface, the
-conclusions of Theorem~\ref{thm:S}\,(3) hold.
-\end{corollary}
+\subsection{Analytic boundaries without a hemisphere restriction}\label{sub:global}
+
+We prove Theorem~\ref{thm:S}\,(3)--(4). An antipodal pair can
+represent a single projective contact. The side of the boundary from
+which the ray arrives decides whether the two occurrences can cancel.
+
+Call a connected boundary component \(H\) \emph{side-exchanging} if
+\(-H=H\) and the antipodal map interchanges the two components of
+\(\mathbb S^d\setminus H\). Here we use separation by a compact connected
+embedded hypersurface. Equivalently, for the outward unit normal,
+\(n(-P)=n(P)\) on \(H\). Such a component is unique if it exists.
+Indeed any other component lies on one side of it and cannot be
+antipodally invariant. The entire table is on one side as well.
+
+\begin{theorem}[A criterion on the actual contacts]\label{thm:pair}
+Suppose every component of the boundary is real analytic. At a
+regular periodic state the following conditions are equivalent for
+the indicated return.
+\begin{enumerate}
+\item The return is a Taylor identity.
+\item All visits are to one side-exchanging component, and the list of
+projective contact points can be erased by successively deleting
+adjacent equal entries.
+\item The return is the identity on a neighborhood.
+\end{enumerate}
+If these conditions hold for any multiple of the least period, they
+hold for the least period itself.
+\end{theorem}
+
 \begin{proof}
-Each component has one nonlinear label by the preceding argument.
-Moreover each has full generic second-form rank. In the affine
-hemisphere chart maximize \(|X|^2\) on the compact component. At a
-maximizer every curve on the component satisfies
-\(\langle X,X''\rangle\le -|X'|^2\), so the second form there is
-definite. Its rank is the rank of the projective Gauss map, since
-the derivative of the tangent hyperplane is determined by the
-derivative of its unit normal. Analytic continuation gives full rank
-at the generic point of every visit, even if the central rank drops.
+First suppose there is no great hypersphere component. By analytic
+continuation no visit is a fixed reflection. More generally, on
+each component the tangent hyperplanes have zero common vector
+intersection. Otherwise take a unit vector \(D\) in their intersection.
+The vector field \(D-\langle D,P\rangle P\) is tangent to the component.
+Its integral arcs through \(P\ne\pm D\) are arcs of the great circle
+through \(P,D\). The whole circle belongs to the component by analytic
+continuation, including \(D\). All such circles lie in the great
+hyperplane tangent there, forcing a great hypersphere. The same
+zero-intersection statement holds on each germ by continuation.
 
-Thus \(F_P=\mathbb C P\) by \eqref{eq:3}. For independent positions
-\(P,Q\), the symmetry condition \eqref{eq:4} would put the normal
-\(N\) at \(Q\) in \(\langle P,Q\rangle\). Fixing \(Q\) and its jet
-would confine \(P\) to the projective line spanned by \(Q,N\), since
-\(N\) is nonzero and perpendicular to the unit \(Q\). No nonlinear
-hypersurface is contained in such a line. Hence the only possible
-interchanges are between distinct confocal quadrics.
+In particular no symmetry interchange is possible. In fact
+\eqref{eq:4} gives \(N-aQ\in F_P\) with \(a=x(N)/x(Q)\).
+Differentiation in the first mark alone gives \(da=0\) by
+\eqref{eq:3}. Keeping the second mark fixed, all tangent equations of
+the first germ therefore kill \(N-aQ\). This would give \(N=aQ\),
+impossible for a nonzero spherical normal.
 
-Each quadric label belongs to just one component. Indeed, choose a
-real symmetric matrix \(B\) defining it. Full generic rank makes \(B\)
-nonsingular, since its radical would lie in every \(F_P\). The component
-is open and closed in the real affine quadric by equality of dimensions
-and compactness. A nonsingular projective quadric with a compact affine
-component must be an ellipsoid in this chart. If the affine quadratic
-part were singular, a kernel direction would occur linearly by
-nonsingularity of \(B\), giving an unbounded graph. If indefinite and
-invertible, completing squares would give a hyperboloid with every
-component unbounded. The ellipsoid is connected since \(d\ge2\).
+Only distinct confocal quadrics can now interchange. Each quadric
+label has a real symmetric defining matrix \(B\), nonsingular since
+its radical would be in every tangent hyperplane. Each component
+carrying the label is a whole connected component of
+\(P^t BP=0\) on the sphere, by continuation, openness and compactness.
+If there is more than one, there are exactly two, exchanged
+by the antipodal map. Indeed a linear change followed by radial normalization
+identifies this locus with a product of two spheres.
 
-Fix the scale of \(B\) so that \(BP\) points outward along this
-component in the spherical lift. This is possible by connectedness,
-since \(BP\) is a continuous nonvanishing spherical normal. For incoming
-unit velocity \(U\) every visit then has
+Choose a single scale of \(B\) making \(BP\) outward at all visits
+of this label. For a single connected component this follows by
+continuity. If both components occur, the connected table avoids
+the full zero set and the defining function has just one sign
+throughout it. Thus every incoming velocity \(U\) gives the same sign
+\(U^t BP>0\). This is the marked root of Section~\ref{sub:2:4}.
+Flights have determinant one, confocal swaps carry each root
+unchanged in the transported frame, and deleting an identical pair
+preserves that frame. These identities hold in the formal fraction
+field even if a reordered position has a pole. A cancellation would
+require opposite roots. Expanding grouped powers into their steps
+therefore shows that no quadric occurrence can be deleted.
+
+By Theorem~\ref{thm:path} an identity Taylor return thus has no
+quadric occurrences either. Only adjacent deletions remain. In
+particular there is a pairing of the original indices, with no
+crossing pairs, in which the two projective contact germs of each
+pair agree. The reflections strictly between paired visits cancel
+as ambient matrices. If the pair is \(i<j\), write \(U_i^+\) for the
+outgoing and \(U_j^-\) for the incoming velocity. Flight alone then
+relates their frames. Equality of projective positions gives
 \[
-                         s_B=U^t BP>0 .
+                 (P_j,U_j^-)=\pm(P_i,U_i^+).
 \]
-These are the marked discriminant roots of Section~\ref{sub:2:4}.
-Flight changes of frame have determinant one. In the transported frame
-each confocal interchange carries the root of each occurrence unchanged,
-also after any fixed rescaling of its defining form. Each root therefore
-retains its original positive constant term. This follows from equality
-in the formal fraction field even if the reordered contact has a pole.
-A cancellation would require opposite roots at the shared cut.
+The plus sign is impossible since a velocity cannot be both inward
+and outward at the same point. The minus sign requires
+\(n(P_j)=n(P_i)\) by transversality and equality of the tangent
+hyperplanes. The components at the two visits are antipodal images
+of one another. Indeed their projected germs agree by equality of
+the marked jets, and equality of analytic germs extends over the
+connected compact components. If these were distinct, the table
+would lie on the side of each containing the other. Antipodal
+reflection maps those sides to one another, which would give
+\(n(P_j)=-n(P_i)\). Thus the two visits are on a single
+side-exchanging component. Uniqueness proves condition~2.
 
-Consequently no quadric occurrence can be the first to cancel, even
-after grouping advances into powers. A nonquadric occurrence cannot
-cross any other letter. Before a first cancellation, two adjacent
-nonquadric occurrences must therefore have been consecutive originally,
-with distinct projective contacts. They cannot cancel either. This
-contradicts the empty reduction required by Theorem~\ref{thm:path}
-for an identity Taylor return. The hypersurface and measure conclusions
-follow as below.
+There can be at most one great hypersphere component. If there is
+one, double the table by reflection in it, including the wall in
+the doubled domain. A full collar of the wall is present by
+compactness. The other boundary components and their images are
+disjoint, analytic and non-great. If any of them is visited, start
+there and unfold two copies of the return across the wall. The
+unfolded branch is a regular Taylor identity in the double, since
+the number of wall reflections is even and changing the starting
+visit is a local conjugacy. The preceding case would put the double
+on one side of a side-exchanging component. This is impossible
+since the double contains the wall and hence an antipodal pair.
+With wall visits alone the first hits are antipodal, of least
+period two.
+
+Conversely, in condition~2 take the indicated deletions from the
+inside out. After the intervening reflections have canceled, the
+two points of a pair are on the same projective line. They are on
+the same local branch of the projected hypersurface. This persists
+for all nearby initial data by unique transverse intersection and
+antipodal invariance. Their two reflections are identical and cancel.
+The resulting identity on lines is an identity on the chosen local
+section at the fixed point. This proves 3, which implies 1.
+
+Finally read the central projective contacts as letters, with each
+letter its own inverse. If a power of the period list erases, reduce
+one copy first, then strip equal end letters from its reduced list.
+Adjacent deletions have a unique reduced outcome, since overlapping
+deletions in three equal letters give the same result. A remaining
+list of length at least two with different ends stays reduced under
+repetition. A single remaining letter would make the ambient product
+a conjugate of one transverse reflection. The incoming two-plane at
+this letter would have to be preserved with its orientation, since
+the original orbit closes and the stripped end products are inverse
+isometries. Indeed all the stripped pairs and all the earlier deletions
+act by the same central reflections as their letters, since
+antipodal contacts on this component have identical reflections.
+A reflection preserving a two-plane transverse to its wall
+reverses its orientation. Thus even one period erases, as
+claimed.
 \end{proof}
+
+\paragraph{Counting the length.}
+Use the least period \(q\) in Theorem~\ref{thm:pair}. Draw its paired
+contacts as disjoint chords of a disk, with the flights on the
+circumference. Cutting along the \(q/2\) chords gives \(1+q/2\)
+regions. Each region has at least one flight. Following its boundary,
+skip the chords and concatenate the projected flights. At either
+end of a skipped chord the incoming velocity continues as the
+outgoing velocity at the paired end, projectively. Indeed the
+interior deletions give \(U_j^-=-U_i^+\), and the equal reflections
+give \(U_j^+=-U_i^-\). Each region therefore traces a closed oriented
+projective geodesic, of length a positive multiple of \(\pi\).
+
+It goes around just once. Otherwise a transverse crossing of
+the projected component would recur after length \(\pi\) on that
+circuit. Every crossing is an endpoint of a flight, since the
+component is antipodally invariant and the open flights miss it.
+An oriented projective crossing has a unique incoming lift, since
+the normal is the same at opposite positions. This would repeat a
+collision state within a least period. Moreover each circuit has an
+odd number of crossings. Starting away from the component, its lift
+runs to the antipode, on the opposite side. Summing the lengths and
+the numbers of flights now gives
+\[
+              L_q=(1+q/2)\pi,\qquad q\equiv 1+q/2\pmod 2 .
+\]
+In particular \(q\equiv2\pmod4\). For an iterate, the length is
+multiplied by the repetition count. A table in an open hemisphere
+cannot contain the requisite component in its boundary, proving
+part~(3). Section~\ref{sub:analyticexamples} proves attainability
+in part~(4).
 
 \subsection{Line returns in hyperbolic space}
 
@@ -3565,6 +3870,45 @@ since the ray is exterior just before completing a full turn. The bound \(q\ge d
 then force each length to be \(\pi\) for an identity Taylor return.
 Hence such a return at period two must be antipodal.
 
+\subsection{Every analytic period}\label{sub:analyticexamples}
+
+Let \(m\ge1\) be odd. We realize the disk decomposition above with
+one circuit of \(m\) flights and \(m\) circuits of one flight each.
+Write \(z=x_0+\mathrm i x_1\). On \(\mathbb S^d\) take the table
+\[
+                F=x_d-\epsilon\operatorname{Im}(z^m)>0,
+                \qquad 0<\epsilon m<1 .
+\]
+Its boundary is a connected analytic graph over the equator.
+In coordinates \(x=(\cos s\,\omega,\sin s)\), \(\omega\in\mathbb S^{d-1}\), the left side of
+\(\sin s/\cos^m s=\epsilon\operatorname{Im}((\omega_0+\mathrm i\omega_1)^m)\)
+is strictly increasing from \(-\infty\) to \(+\infty\).
+The defining function is odd under the antipodal map.
+
+The equatorial circle in the first two coordinates meets this
+boundary at angles \(j\pi/m\). At angle zero take the incoming
+tangent \(e_1\), and put \(a=\epsilon m\). The reflected velocity is
+\[
+       b e_1+c e_d,\qquad b=\frac{1-a^2}{1+a^2},\quad
+                           c=\frac{2a}{1+a^2}.
+\]
+The reflected flight lasts exactly \(\pi\). Indeed along it
+\(z=\cos t+\mathrm i b\sin t\), and
+\(|\operatorname{Im}(z^m)|\le m|\operatorname{Im} z|\)
+for \(|z|\le1\), by factoring \(z^m-\bar z^m\). Thus
+\(F\ge(c-ab)\sin t=a\sin t>0\) on \(0<t<\pi\).
+At the antipode the outgoing direction is \(-e_1\). The next
+equatorial flight has length \(\pi/m\), with
+\(F=\epsilon\sin(mt)>0\) at elapsed times \(0<t<\pi/m\).
+The new incoming state is the initial one rotated by
+\(\pi+\pi/m\), a symmetry of the table of order \(m\).
+The starting indices of the pairs run through all even residues
+modulo \(2m\), and the antipodes through all odd ones. Hence the
+\(2m\) hits are distinct and transverse. Consecutive pairs erase,
+so Theorem~\ref{thm:pair} gives an open family of least period
+\(2m\) and length \((m+1)\pi\). Distinctness persists on shrinking
+the neighborhood.
+
 \subsection{Even periods inside a hemisphere}
 
 Let \(q=2m,\ m\ge2\). In the \((x_0,x_1)\)-plane take a sector
@@ -3630,20 +3974,107 @@ orthant. The same smoothing and folding then give least period
 \(d+1\) and length \(\pi\) in every dimension, also when \(d+1\)
 is even. This completes the proof of Theorem~\ref{thm:S}.
 
-\section{Flat contacts on convex spherical tables}\label{sec:14}
+\section{Second forms and flat contacts on the sphere}\label{sec:14}
 
-One can also exclude positive measure for strictly convex spherical
-tables without assuming analyticity. The distinction from
-Theorem~\ref{thm:S}\,(3) is that infinite-order contact with the
-identity can still occur at isolated states. We first explain why the
-order of the curved contacts cannot change their incidence signs.
+\subsection{Pairing the second forms}\label{sub:inertia}
+
+There is a restriction on individual impacts even when the table
+is nonconvex. Use the convention that the second form for a unit
+normal \(n\) is \(\langle dn(\cdot),\cdot\rangle\). At visit \(i\)
+let \(p_i^+,p_i^-\) count its positive and negative eigenvalues for
+the outward normal at the actual contact. Put \(m=d-1\).
+
+\begin{proposition}[Inertia at paired visits]\label{prop:inertia}
+At an identity Taylor return the nonlinear visits pair off. Work at the generic formal
+state over a real closure of the real phase field, using an
+iterated Laurent series order at the center. Within each pair the
+positive and negative indices are interchanged. In particular the visits at the
+central state admit a partition into singletons and pairs with
+\begin{equation}\label{eq:match}
+\begin{aligned}
+ p_i^+=p_i^-&=0 &&\text{for a singleton }i,\\
+ p_i^++p_j^+&\le m,\quad p_i^-+p_j^-\le m
+                              &&\text{for a pair }\{i,j\}.
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Follow each nonlinear occurrence separately, expanding powers into
+their steps. Transport the orientation of the initial two-frame
+through the word. In the incoming plane take the unit lift \(P\)
+and the unit tangent \(U\) giving this orientation. For either unit
+normal \(n\) use the inertia of
+\begin{equation}\label{eq:36}
+             \langle n,U\rangle\,\langle dn(\cdot),\cdot\rangle .
+\end{equation}
+This is unchanged on reversing the normal or on replacing
+\((P,U)\) by \((-P,-U)\) with the antipodal lift of the germ.
+At an original visit it is the outward inertia since incidence is
+positive. Fixed isometries preserve it.
+
+For a quadric with defining matrix \(B\), choose \(n=BP/\|BP\|\).
+Its second form is a positive multiple of the restriction of \(B\)
+to the boundary tangent. The two indices are those of \(B\) less
+one each. Indeed, modulo the radical split off a hyperbolic pair
+containing \(P\), or equivalently restrict to \(P^{\perp_B}\) and
+divide out the radial direction. The sign of the incidence is the
+sign of \(U^t BP\), the marked root carried unchanged in a confocal
+interchange by Section~\ref{sub:2:4}. This proves invariance also
+when the second form is indefinite.
+
+For the symmetry interchange of \eqref{eq:4} in the order
+\(A(Q),M(P)\), the \(A\) germ and its incoming frame undergo the
+same isometry. Write \(N\) for the unit normal at \(Q\) and
+\(K_*\) for the common kernel of the tangent equations of the
+\(M\) germ. In fact \(N=aQ+D\) with \(D\in K_*\). For the
+conormal \(x\) of \(M\), differentiate \(a=x(N)/x(Q)\) in the
+\(M\) variables. Equations~\eqref{eq:3}--\eqref{eq:4} give
+\(da=0\). The whole recentered family of \(x\)'s therefore kills
+\(N-aQ\), proving the assertion by Taylor independence.
+
+The homogeneous \(M\) cone is locally pulled back from
+\(K_*^\perp\), since every translation in \(K_*\) is tangent.
+Its projected jet stays unchanged in the rational transport along
+these directions because the Gauss germ and its derivatives annihilate
+\(K_*\), so the envelope equations~\eqref{eq:3} involve only the
+projection. Put \(b=\langle P,N\rangle\). The new position is
+represented by
+\[
+                     P'=P-2bD=R_QP+2abQ .
+\]
+The ordered pairs \((R_QP,Q)\) and \((P',Q)\) differ by a shear
+of determinant one. Thus the incoming tangents at \(P\) and at
+\(P'/\|P'\|\) are the normalized projections of \(Q\) perpendicular
+to those positions, with the same choice of sign. Their pairings
+with the unchanged \(M\) normal have the same sign. On the common
+homogeneous tangent \(n^\perp\), the differential of the degree-zero
+unit normal factors through \(K_*^\perp\) and is the same at
+\(P,P'\) before normalization. Passing to the sphere multiplies
+the form by a positive scalar and removes a radial null direction.
+This proves invariance in both orders.
+
+At an adjacent cancellation with a common lift the two incoming
+velocities are reflections of each other. Thus \eqref{eq:36}
+changes sign. Theorem~\ref{thm:path} pairs all nonlinear visits in
+this way. The positive and negative indices at the center are lower
+bounds for the respective generic indices, by testing the same
+definite subspaces in local coordinates. The unpaired flat jets
+have zero second form. This proves \eqref{eq:match}.
+\end{proof}
+
+For example, if more than half the principal curvatures at each
+impact are positive, no pair or singleton is possible. Even one
+positive definite impact precludes a partition if every other
+impact has at least one positive principal curvature. The tests involve only the
+visited points. They allow mixed signs on the same boundary.
 
 \subsection{Weakly convex tables}\label{sub:14:2}
 
 \begin{proposition}[Convexity and the signs of the contacts]\label{prop:convex}
 Suppose the spherical boundary with outward unit normal is weakly convex near every impact,
 meaning that \(dn\) on the boundary tangent space is positive semidefinite on those
-neighborhoods. A regular periodic orbit has identity Taylor return only if \emph{every} impact
+neighborhoods. A regular periodic orbit has an identity Taylor return only if \emph{every} impact
 has totally geodesic Taylor jet. For such flat jets, the criterion for identity at a fixed
 point is precisely that the product of their fixed ambient reflections be scalar. In
 particular a smooth weakly convex table has a null periodic set if the set of entirely flat
@@ -3654,9 +4085,7 @@ without any restriction on the length.
 \end{proposition}
 
 \begin{proof}
-To prove this criterion we use a sign attached to each curved \emph{occurrence} before any
-reordering. Work over one real closure of the ordered field of real formal fractions. Formal
-positivity is legitimate here. For a nonnegative smooth germ with nonzero Taylor series the
+Work over the ordered field of Proposition~\ref{prop:inertia}. For a nonnegative smooth germ with nonzero Taylor series the
 leading coefficient in an iterated Laurent ordering with positive variables is positive.
 Indeed its lexicographically first monomial can be made the unique lowest one by assigning
 positive integer weights, starting with weight one for the last variable and choosing each
@@ -3666,71 +4095,8 @@ form in local tangent coordinates, composed with the phase variables. Thus every
 original mark has semidefinite nonzero shape at the generic point, and the outward incidence
 is positive.
 
-Transport the orientation of the initial two-frame through the word. At a nonlinear contact
-choose the unit lift \(P\) and the incoming unit tangent \(U\) giving this orientation. Define
-\begin{equation}\label{eq:36}
-                    \sigma=\operatorname{sign}
-                   \big(g(n,U)\operatorname{tr}(dn)\big).
-\end{equation}
-The trace is on the spherical boundary tangent. This sign is independent of the choice of
-normal and of replacing \(P,U\) simultaneously by their negatives with the lifted germ changed
-accordingly. Initially every sign is positive. We verify that each allowed interchange
-preserves both semidefiniteness up to choice of normal and this individual sign. Fixed
-isometric conjugation has this property immediately.
-
-For confocal interchanges consider the symmetric form \(B\) of one of the quadrics. At a real
-regular null position \(P\) the nonzero inertia of \(B\) on the tangent modulo the radial
-direction is the inertia of \(B\) with one positive and one negative direction removed. Indeed
-split off a hyperbolic pair containing \(P\), after quotienting the radical. The second form
-for \(n=GB P/\|GB P\|\) is this restriction times a positive factor. Thus a semidefinite label
-admits a fixed scale of \(B\) for which all its regular real patches have nonzero positive
-semidefinite shape with this normal. Then \eqref{eq:36} is the sign of \(U^t B P\), exactly
-the marked square root of Section~\ref{sub:2:4} in the oriented orthonormal basis. This sign
-transports unchanged, including if the normalizations of the pencil and of \(B\) differ by a
-constant scalar.
-
-For a symmetry interchange use the notation of \eqref{eq:4}, for the order \(A(Q),M(P)\). The
-\(A\) jet is moved by an isometry at the fixed center and its incoming frame by the same
-isometry. The following more precise description handles the change of the \(M\) mark along
-its flat. Let \(K_*\) be the intersection of the kernels of all normals of the \(M\) label,
-equivalently the annihilator of the constant linear span of its Gauss image. Write
-\(H_*=K_*^\perp\). In \eqref{eq:4} in fact
-\[
-                     N=aQ+D,\qquad D\in K_* .
-\]
-For \(x\) the conormal of \(M\), put \(a=x(N)/x(Q)\), with generic nonzero denominator.
-Differentiating in the \(M\) graph variables alone gives zero by \eqref{eq:3} and
-\eqref{eq:4}. Thus the recentered Taylor family of \(x\)'s annihilates \(N-aQ\) with the same
-scalar \(a\). This family spans the constant linear span after extension by Taylor
-independence, proving the assertion.
-
-The homogeneous \(M\) cone is locally pulled back from \(H_*\), since all \(K_*\)-translations
-are tangent. In the rational flat transport of Section~\ref{sub:2:3} the projected cone jet
-stays identical when changing just the \(K_*\) coordinate. Indeed the Gauss germ and all its
-derivatives annihilate \(K_*\), and its envelope equations \eqref{eq:3} use only the projected
-coordinates. Put \(b=g(P,N)\) for the unit \(N\). The new position is represented by
-\[
-                  P'=P-2bD=R_Q P+2ab Q ,
-\]
-on the same flat, with the very same \(H_*\) projection. The ordered pairs \((R_QP,Q)\) and
-\((P',Q)\) differ by a triangular change of determinant one. Thus on replacing the original
-oriented chord by its image under \(R_Q\), the orientation relative to the ordered contact and
-\(Q\) stays the same. The unit directions at \(P\) and \(P'/\|P'\|\) are the projections of
-\(Q\) perpendicular to the respective contact vectors, normalized with the same sign. The
-unchanged \(M\) normal pairs with both with the same sign.
-
-On the homogeneous tangent \(n^\perp\), the differential of the degree-zero unit normal kills
-the radial vector and \(K_*\), factors through \(H_*\), and is unchanged between \(P\) and
-\(P'\) before normalization. Its trace on that space equals the trace on the spherical tangent
-by the radial zero. Normalizing \(P'\) multiplies the differential by the positive \(\|P'\|\).
-This preserves semidefiniteness and the trace sign. This proves the assertion for each
-interchange and hence also for its inverse.
-
-At consecutive identical projective contacts with the same jet, the two incident directions,
-after choosing the same lift, are related by reflection in that jet. Their signs \eqref{eq:36}
-are opposite. Therefore no cancellation of nonlinear contacts is possible. Merging powers
-merely regroups their constituents as long as there is no cancellation. By
-Section~\ref{sec:11} no nonlinear constituent can have been present. Conversely, for entirely
+A pair with opposite inertia is now impossible. Thus all jets
+must be flat. Conversely, for entirely
 flat jets the whole Taylor ray map is that of the fixed product, hence is the identity if the
 product is scalar, using the transverse branch at the fixed state. This proves the criterion.
 \end{proof}
@@ -3831,7 +4197,8 @@ Taylor states already have the countable smooth hypersurface cover of Section~\r
 no open faces exist, the proper affine subspaces above also give such a cover for the
 Taylor-identity states. For a strictly convex table each local face is a point. The proof is
 local and holds also with the same reversed sign of the second form at every visit, by
-reversing all the inequalities and the common sign in \eqref{eq:36}--\eqref{eq:38}.
+using negative semidefinite forms in the pairing test and reversing
+the support inequality and the sign of the skew evaluation.
 \end{proof}
 
 \subsection{A strictly convex example with infinite-order contact}\label{sub:14:4}
@@ -4091,7 +4458,7 @@ If the tests were feasible at arbitrarily high orders, pass to a
 subsequence fixing all \(I_i\). Include the finitely many minors among
 the signs retained by Lemma~\ref{lem:real}. The resulting real formal
 graphs have positive definite second forms, even if the original
-minors tended to zero. The sign argument of Proposition~\ref{prop:convex}
+minors tended to zero. Proposition~\ref{prop:inertia}
 applies directly to these graphs. Indeed the minors have positive
 constant terms in the ordered formal field, and
 \(g(n_i,v_i)=\|n_i\|^2/2>0\) at every contact. All the flight matrices
@@ -4112,12 +4479,141 @@ No lower bound on the principal curvatures enters \(N\). Strict
 geodesic convexity alone cannot give this conclusion, since at the
 contacts in Section~\ref{sub:14:4} all these minors vanish and the
 return agrees with the identity to every order.
-In each of the three searches the level sets used in
+\paragraph{The inertia test.}
+There is a uniform bound also when the central indices fail
+\eqref{eq:match}. To encode \(p_i^+\ge r\), ask that the full
+\(2m\)-by-\(2m\) matrix
+\[
+           H_i=\bigl(-g(n_i,\partial_a\partial_b P_i)\bigr)_{a,b}
+                       \big|_{s=0}
+\]
+be positive definite on some \(r\)-dimensional subspace. Introduce
+a real \(2m\)-by-\(r\) matrix \(V_i\) of constants and test the
+leading minors of \(V_i^t H_i V_i\) for strict positivity.
+Use \(-H_i\) for the negative index. These tests concern the
+outward second form by the differentiated conormal equation above.
+Enumerate all lists of lower bounds on the two indices between zero
+and \(m\) which admit no partition in \eqref{eq:match}. Their
+disjunction is exact: increasing a lower bound cannot restore a
+partition, and we can use the actual indices as bounds.
+
+Use these strict tests in place of the positive definite tests,
+starting at order two. On passage to the ordered field choose one
+fixed list along a subsequence and include the entries of its
+witness matrices as constant series. Their derivatives vanish, so
+the Taylor map keeps them constant and preserves the strict minors.
+The resulting formal path contradicts
+Proposition~\ref{prop:inertia}. This proves termination and defines
+\(N_{\mathbb S}^{\mathrm{ind}}(d,q)\). This use of lower bounds
+avoids having to preserve the vanishing of an eigenvalue at the
+center under differential specialization.
+
+
+In all four searches the level sets used in
 Section~\ref{sec:12} are at least \(C^1\) at the stated regularity,
 which suffices for nullity. No growth estimate is implicit in the
 algorithm.
 
-\newpage
+\subsection{Least bounds by realization of finite itineraries}\label{sub:opt}
+
+Consider hyperbolic returns and the two spherical tests in
+Theorem~\ref{thm:order} that impose conditions only on the itinerary.
+In these cases even the \emph{least} positive uniform bound over
+smooth tables is computable. We adapt the realization argument of
+\cite[Appendix~A]{PW}. The formal test omits two global requirements. Two visits to the
+same point must use the same mirror, and earlier hits matter.
+
+For each order \(j\) up to the bound already obtained, partition the
+visits in all ways into distinct vertices. In a central chart at
+each vertex prescribe one graph polynomial of degree at most
+\(j+1\), with zero constant and linear terms, using an orthonormal
+tangent frame and a chosen inward normal. Use the same data on every
+visit to that vertex. Require unit velocities, the specular law
+with strict incidence signs, the flight equations at the centers,
+and no vertex in any open flight. All these are real algebraic
+tests with inequalities. In hyperbolic space the flight coefficients
+have \(c>1,s>0\), and intermediate points use the same positive
+branch with smaller \(c\). On the sphere each flight lies in
+\((0,2\pi)\), since just before a full turn it would be exterior at
+its starting point. Use \((c,s)\ne(1,0)\) on the unit circle, ordered
+from \((1,0)\) by decreasing \(c\) on the upper semicircle and then
+increasing \(c\) on the lower. This tests even long arcs and
+antipodal endpoints. Keep the length test when required.
+For the inertia test impose failure of \eqref{eq:match} on the
+prescribed second derivatives, already available for \(j=1\).
+
+Finally compose the chosen transverse branches through order \(j\)
+and require identity in line coordinates. This too is semialgebraic.
+At each stage vary the central flight by a small right rotation
+or boost. Its sine or hyperbolic sine is a local variable, with
+cosine determined by the unit equation and positive constant term.
+Each homogeneous part of that variable is obtained by solving the
+incidence equation with the same nonzero normal coefficient.
+Reflection uses at most the prescribed graph derivatives. Finite
+charts, unit normalizations and the comparisons of line coordinates
+use only polynomial equations and signs.
+
+Conversely, take small disjoint chart balls about the vertices
+missing all nonincident closed arcs. After removing short end
+pieces, all arcs have positive clearance from every vertex. In
+tangent coordinates \((X,z)\) with inward last axis, the incident
+half-arcs lie in \(z\ge c_0|(X,z)|\) near the vertex for some
+\(c_0>0\). In the chart put a small closed ball on the negative side
+tangent at zero. Replace the top of this obstacle by the prescribed
+graph near zero, interpolating with a smooth cutoff on a slightly
+larger disk. Both heights are \(O(|X|^2)\), so the modification
+misses the open arcs and stays above the lower cap. Remove the
+resulting disjoint closed balls from the sphere or from a large
+hyperbolic ball containing the entire construction. The complement
+is connected for \(d\ge2\). All chosen arcs are first flights,
+and the prescribed jets give the desired return. The first order
+at which no partition is feasible is therefore the least bound.
+Necessity of this test uses only \(C^{j+1}\) regularity.
+The construction gives no global convexity guarantee.
+
+\paragraph{Two reflections.}
+At period two the least positive bound is one in all four cases.
+For nonantipodal endpoints the orbit retraces a normal arc
+of length \(\ell\) with \(s=S_\kappa(\ell)\ne0\). Use a parallel
+transverse frame on the arc in both directions. For the displacement
+and the transverse variation of the forward velocity, free motion
+and reflection have matrices
+\[
+ F=\begin{pmatrix}cI&sI\\-\kappa sI&cI\end{pmatrix},\qquad
+ R_i=\begin{pmatrix}I&0\\ A_i&I\end{pmatrix},
+ \qquad c=C_\kappa(\ell).
+\]
+Indeed transverse Jacobi fields satisfy \(J''+\kappa J=0\), the
+time correction at a normal hit is zero to first order, and
+differentiating reflection adds a multiple of the normal derivative
+to the transverse velocity. If \(R_1FR_2F=I\), the upper right block
+forces \(A_2=-2cI/s\), making the upper left block \(-I\).
+This is impossible.
+
+At antipodal endpoints the flights both have length \(\pi\).
+Write \(v\) for the first incoming velocity and \(R_i\) now for
+the ambient reflections. Closure gives \(R_1v=R_2v\), so transversality
+and the incidence signs give \(n_1=n_2=n\) for the outward normals.
+Identify the two germs by the antipodal map, choosing the common
+normal at their center. Each induced reflection on lines is locally
+its own inverse between the two line charts. An identity derivative
+of the return would therefore make the derivatives of the two
+reflections agree on the incoming chart. An input variation gives
+the same variation of the contact on both germs, since their tangent
+planes agree, and this variation ranges over the common tangent.
+If \(u\) is the difference of the two normal variations then the
+outgoing velocities differ to first order by
+\[
+                 -2\big(\langle v,u\rangle n+\langle v,n\rangle u\big).
+\]
+The contact variations coincide, so equality of the outgoing line
+variations makes this difference zero. Projection perpendicular to
+\(n\) gives \(u=0\). Thus the outward second forms at the original
+points are opposite, since the position variation at the antipode
+has the opposite sign. This allows the pair in \eqref{eq:match}
+and precludes positive definiteness at both visits. The length
+\(2\pi\) is already excluded from the second test at period two.
+
 \subsection{Small return differences}
 
 In a chart about a fixed point choose a component \(f\) of the return
@@ -4169,19 +4665,28 @@ a computable bound depending only on \(d,q,r\) in the enlarged range.
 
 \paragraph{Scope of the computations.}
 The accompanying program checks polynomial identities, rational
-incidence data and selected contact jets. It samples trajectories and
+incidence data and selected contact jets. It also tests finite
+contact pairings and the analytic examples of
+Section~\ref{sub:analyticexamples}. It samples trajectories and
 tests finite combinations of the valuation signs proved in
 Section~\ref{sub:7:2}. The field induction, first-hit arguments, measure
 estimates and termination proofs are analytic. The program does not
-decide the jet systems or compute the bounds.
+decide the jet systems or compute the bounds. Separate Lean~4
+work checks selected identities and conditional implications. In
+particular its abstract reduction argument takes the obstructions
+to a surviving first letter as hypotheses. The geometric proof of
+these obstructions, the analytic period classification, inertia
+pairing and the least-bound argument are given here on paper.
 
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\clearpage
 \phantomsection
 \addcontentsline{toc}{section}{References}
+\begingroup
+\small
 \begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
 
 \bibitem{BKNZ}
 V. Blumen, K.~Y. Kim, J. Nance and V. Zharnitsky,
@@ -4198,6 +4703,11 @@ K.~G. Callis,
 C. Fierobe,
 \href{https://doi.org/10.3934/dcds.2024059}{\emph{Examples of projective billiards with open sets of periodic orbits}},
 Discrete Contin. Dyn. Syst. \textbf{44} (2024), no.~11, 3287--3301.
+
+\bibitem{Commute}
+A. Glutsyuk,
+\href{https://doi.org/10.2140/pjm.2020.305.577}{\emph{On commuting billiards in higher-dimensional spaces of constant curvature}},
+Pacific J. Math. \textbf{305} (2020), no.~2, 577--595.
 
 \bibitem{GlutsyukIntegral}
 A. Glutsyuk,
@@ -4230,7 +4740,7 @@ V.~Ya. Ivrii,
 Funct. Anal. Appl. \textbf{14} (1980), no.~2, 98--106.
 
 \bibitem{PW}
-Q.~Peng and P.~Wu, \emph{Finite-Order Nondegeneracy and Measure-Zero Periodic Trajectories for Smooth Euclidean Billiards}, preprint, December 15, 2026, \href{https://doi.org/10.5281/zenodo.25222946}{doi:10.5281/zenodo.25222946}.
+Q.~Peng and P.~Wu, \emph{Finite-Order Nondegeneracy and Measure-Zero Periodic Trajectories for Smooth Euclidean Billiards}, preprint, 2026, \href{https://doi.org/10.5281/zenodo.25514663}{doi:10.5281/zenodo.25514663}.
 
 \bibitem{Plakhov}
 A. Plakhov,
@@ -4259,4 +4769,5 @@ M.~P. Wojtkowski,
 J. Differential Geom. \textbf{40} (1994), no.~1, 155--164.
 
 \end{thebibliography}
+\endgroup
 \end{document}

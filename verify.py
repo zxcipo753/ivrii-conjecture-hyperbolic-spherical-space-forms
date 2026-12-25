@@ -1489,6 +1489,139 @@ def balls_and_jet_tests():
 
 
 
+def analytic_pairings():
+    """Noncrossing partitions of a cyclically ordered contact list."""
+    def matchings(a, b):
+        if a == b:
+            yield ()
+        for j in range(a+1, b, 2):
+            for inner in matchings(a+1, j):
+                for outer in matchings(j+1, b):
+                    yield ((a, j),) + inner + outer
+
+    def cycles(n, pairs):
+        # Arrive at i, skip the chord to mate[i], take its outgoing arc.
+        mate = dict(pairs)
+        mate.update((y, x) for x, y in pairs)
+        unseen, sizes = set(range(n)), []
+        while unseen:
+            i, size = min(unseen), 0
+            while i in unseen:
+                unseen.remove(i)
+                size += 1
+                i = (mate[i]+1) % n
+            sizes.append(size)
+        return sorted(sizes)
+
+    for e, catalan in enumerate((1, 2, 5, 14, 42, 132, 429, 1430), 1):
+        count, odd = 0, 0
+        for pairs in matchings(0, 2*e):
+            sizes = cycles(2*e, pairs)
+            require(len(sizes) == e+1 and sum(sizes) == 2*e, "disk circuit count")
+            count += 1
+            if all(j % 2 for j in sizes):
+                odd += 1
+                require(2*e % 4 == 2, "odd circuit valencies")
+        require(count == catalan and bool(odd) == bool(e % 2), "matchings by size")
+    negative(len(cycles(4, ((0, 2), (1, 3)))) != 3, "crossing pairing")
+    for m in range(1, 52, 2):
+        starts = [(j*(m+1)) % (2*m) for j in range(m)]
+        require(sorted(starts) == list(range(0, 2*m, 2)), "equatorial step order")
+        require(sorted(starts+[(i+m) % (2*m) for i in starts]) == list(range(2*m)),
+                "distinct endpoints of the half-turns")
+        require(cycles(2*m, [(2*j, 2*j+1) for j in range(m)]) == [1]*m+[m],
+                "star of circuits")
+    a = Poly("a")
+    require((1-a*a)**2+4*a*a == (1+a*a)**2 and
+            2*a-a*(1-a*a) == a*(1+a*a), "reflected unit vector and clearance")
+
+
+def analytic_trajectories():
+    """Numerical root search from perturbed states without prescribed hit times."""
+    for d, m, perturb in product((2, 3, 5), (1, 3, 5, 7, 11), (0., .001)):
+        eps = .4/m
+
+        def height(x):
+            return x[-1]-eps*(complex(x[0], x[1])**m).imag
+
+        def normal(x):
+            t = eps*m*complex(x[0], x[1])**(m-1)
+            grad = (-t.imag, -t.real)+(0.,)*(d-2)+(1.,)
+            return unit_vector(add(grad, times(-dot(x, grad), x)))
+
+        def move(x, v, t):
+            return add(times(cos(t), x), times(sin(t), v))
+
+        def hit(x, u):
+            # Scan from a point known to be just inside the boundary.
+            lo = 1.e-6
+            require(height(move(x, u, lo)) > 0., "leaving boundary into the table")
+            for j in range(1, 2501):
+                hi = j*2*pi/2500
+                if height(move(x, u, hi)) <= 0.:
+                    break
+                lo = hi
+            require(hi > lo, "sampled exit")
+            for _ in range(52):
+                mid = (lo+hi)/2
+                if height(move(x, u, mid)) > 0.:
+                    lo = mid
+                else:
+                    hi = mid
+            t = (lo+hi)/2
+            p = unit_vector(move(x, u, t))
+            v = add(times(-sin(t), x), times(cos(t), u))
+            v = unit_vector(add(v, times(-dot(p, v), p)))
+            return p, v, t
+
+        x = (1.,)+(0.,)*d
+        v = unit_vector((0., 1.)+(perturb,)*(d-1))
+        x0, v0, total = x, v, 0.
+        for i in range(2*m):
+            n = normal(x)
+            require(abs(height(x)) < 1.e-11 and dot(v, n) < -.2,
+                    "transverse arrival on analytic boundary")
+            x, v, t = hit(x, add(v, times(-2*dot(v, n), n)))
+            if i % 2 == 0:
+                require(abs(t-pi) < 1.e-10, "first hit at the antipode")
+            total += t
+            if i+1 < 2*m:
+                require(distance(x, x0) > .1, "no shorter period in the sample")
+        require(distance(x, x0)+distance(v, v0) < 1.e-9 and
+                abs(total-(m+1)*pi) < 1.e-9, "analytic period and total length")
+
+
+def inertia_and_two_bounces():
+    # Enumerate possible increases of both indices under perturbation.
+    for m in range(1, 7):
+        indices = [(p, n) for p in range(m+1) for n in range(m-p+1)]
+        for (p, n), (r, s) in product(indices, repeat=2):
+            generic = any(a >= p and b >= n and b >= r and a >= s for a, b in indices)
+            require(generic == (p+r <= m and n+s <= m), "opposite inertia extension")
+    negative(2+2 > 3, "two majority-positive visits cannot pair in tangent dimension three")
+    # At antipodes the two line reflections have a common normal.
+    # Differentiate a unit normal (1,t*u)/sqrt(1+t^2|u|^2) at zero.
+    for j in range(2, 12):
+        t = F(1, j)
+        v = ((1-t*t)/(1+t*t), 2*t/(1+t*t), F(0))
+        for i, k in product(range(-2, 3), repeat=2):
+            u = vec(0, i, k)
+            n = vec(1, 0, 0)
+            delta = add(times(-2*dot(u, v), n), times(-2*dot(n, v), u))
+            require((delta == vec(0, 0, 0)) == (i == k == 0),
+                    "non-grazing reflection detects a normal variation")
+    # Upper row of F R_2 F with s*A_2=-2c from its upper right block.
+    for k in (-1, 1):
+        for j in range(2, 17):
+            t = F(1, j)
+            s, c = 2*t/(1+k*t*t), (1-k*t*t)/(1+k*t*t)
+            flight_matrix = ((c, -k*s), (s, c))
+            # The displacement-velocity convention places s in the upper right.
+            jacobi = tr(flight_matrix)
+            kick = ((1, 0), (-2*c/s, 1))
+            require(mm(mm(jacobi, kick), jacobi)[0] == (-1, 0), "normal two-bounce block")
+
+
 def main():
     tests = [
         ("sphere and hyperboloid frames, reflection, phase and level sets", frame_test),
@@ -1509,6 +1642,9 @@ def main():
         ("Jordan systems and singular isotropy", exceptional_forms),
         ("weighted limits and discriminants at isotropic flexes", flex_limits),
         ("ball triangles (numerical), local frame and cap tests, parity", balls_and_jet_tests),
+        ("noncrossing contact pairings and analytic families", analytic_pairings),
+        ("perturbed analytic trajectories by numerical first-hit search", analytic_trajectories),
+        ("inertia compatibility and the two-bounce block", inertia_and_two_bounces),
     ]
     for name, fn in tests:
         fn()
