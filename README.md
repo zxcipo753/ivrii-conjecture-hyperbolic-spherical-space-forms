@@ -1,9 +1,8 @@
 # Finite-Order Nondegeneracy and Measure-Zero Periodic Trajectories for Smooth Billiards in Hyperbolic and Spherical Space Forms
 
-
 **Qian Peng and Peiwei Wu** · [Read the paper](main.pdf) · [LaTeX source](main.tex)
 
-First published December 15, 2026. Expanded December 25, 2026. The [archived preprint](https://doi.org/10.5281/zenodo.25226642) predates the unrestricted analytic classification, inertia criterion and least-bound results in this expanded manuscript.
+**v2.0.1** · [Zenodo collection](https://doi.org/10.5281/zenodo.25225414) · First published December 15, 2026. Expanded December 25, 2026. This revision clarifies the scope of the companion Lean 4 proofs and preserves the mathematical statements.
 
 We study regular trajectories of the specular billiard map $B$ in the simply connected spaces of curvature $-1$ and $+1$, in every dimension $d\ge 2$. A regular itinerary consists of transverse first hits with no intervening contact. The periodic flow statements concern trajectories with collisions.
 
@@ -41,7 +40,21 @@ Additional checks enumerate noncrossing pairings through eight pairs, test inert
 
 The paper proves the field induction, the existence of the four valuation sign choices, the measure conclusions and termination of the order search. The script tests bounded combinations of those signs and selected local jet conditions. It does not construct or decide the full jet systems or compute the order bounds.
 
-Separate Lean 4 work certifies specific algebraic identities and conditional deductions. The abstract path reduction assumes the geometric obstructions to a surviving first letter. The proof of those obstructions, Theorem 12.2, Proposition 14.1 and the least-bound results are analytic. No Lean installation is needed to use this package.
+## Stage 1 of the Lean 4 formalization
+
+The companion archive `SpaceForms-lean4-stage1-v201.tar.gz` contains the SpaceForms sources and recorded proof exports. None of the 20 numbered results or Remark A.2 has a complete Lean proof. The project proves selected frame and jet identities, conditional erasure and inertia results, and minimization from a computable test with proofs of necessity and realization. The construction of moving first-hit branches, the passage from a physical Taylor return to a formal path, the field induction, the analytic classification, the measure arguments and geometric realization remain on paper.
+
+To check the recorded evidence, put this repository in a directory named `upstream` and place the archive beside it. From their parent directory, use Python 3.12, XZ Utils and shasum.
+
+```sh
+mkdir bundle
+tar -xzf SpaceForms-lean4-stage1-v201.tar.gz -C bundle
+cd bundle
+shasum -a 256 -c SHA256SUMS
+python3 -B validate.py ../upstream
+```
+
+Read `bundle/SCOPE.md` for the hypotheses of each reduction. The two recorded runs refer to the December 25 source. The validator accepts the exact manuscript of either v2.0.0 or v2.0.1 and checks the unchanged statement hashes and verification program. It verifies the supplied files without rerunning a kernel. The bundle README documents how to reproduce the proofs separately.
 
 ## Citation and license
 

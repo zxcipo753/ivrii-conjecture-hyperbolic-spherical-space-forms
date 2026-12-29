@@ -4,9 +4,9 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage[letterpaper,top=1in,bottom=1.05in,left=1.06in,right=1.06in,headheight=14pt]{geometry}
 \usepackage{microtype,enumitem,booktabs,array,tabularx}
-\usepackage{xcolor}
-\definecolor{linkblue}{RGB}{21,61,99}
-\usepackage[unicode,colorlinks,allcolors=linkblue,linktoc=all,bookmarksnumbered]{hyperref}
+\usepackage[unicode,hidelinks,
+            linktoc=all,
+            bookmarksnumbered]{hyperref}
 \hypersetup{
   pdftitle={Finite-Order Nondegeneracy and Measure-Zero Periodic Trajectories for Smooth Billiards in Hyperbolic and Spherical Space Forms},
   pdfauthor={Qian Peng and Peiwei Wu},
@@ -4663,23 +4663,24 @@ If \(C<0\) it requires at least \(d+1\) constant reflections to
 a computable bound depending only on \(d,q,r\) in the enlarged range.
 \end{remark}
 
-\paragraph{Scope of the computations.}
-The accompanying program checks polynomial identities, rational
-incidence data and selected contact jets. It also tests finite
-contact pairings and the analytic examples of
-Section~\ref{sub:analyticexamples}. It samples trajectories and
-tests finite combinations of the valuation signs proved in
-Section~\ref{sub:7:2}. The field induction, first-hit arguments, measure
-estimates and termination proofs are analytic. The program does not
-decide the jet systems or compute the bounds. Separate Lean~4
-work checks selected identities and conditional implications. In
-particular its abstract reduction argument takes the obstructions
-to a surviving first letter as hypotheses. The geometric proof of
-these obstructions, the analytic period classification, inertia
-pairing and the least-bound argument are given here on paper.
+\section*{Formalization}
+The first stage of the Lean~4 project \texttt{SpaceForms} covers parts
+of the argument. None of the twenty numbered results or the final
+remark is proved in full in Lean. The formal proofs include algebraic
+identities for frames and jets, erasure of reflection words under
+explicit hypotheses, and minimization given a computable test with
+necessity and realization proofs. They do not construct first-hit
+branches for moving mirrors or derive the formal path from a physical
+Taylor return. The geometric and analytic arguments, the measure
+estimates and the existence proofs are given on paper.
+
+Independently, \texttt{verify.py} checks selected identities, contact
+jets, pairings and combinations of valuation signs, and samples
+trajectories. It neither decides the jet systems nor computes the
+order bounds.
 
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \phantomsection
 \addcontentsline{toc}{section}{References}

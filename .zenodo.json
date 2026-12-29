@@ -2,7 +2,7 @@
   "title": "Finite-Order Nondegeneracy and Measure-Zero Periodic Trajectories for Smooth Billiards in Hyperbolic and Spherical Space Forms",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "publication_date": "2026-12-25",
   "access_right": "open",
   "license": "CC-BY-4.0",
@@ -18,7 +18,7 @@
       "affiliations": []
     }
   ],
-  "description": "<p>For every smooth bounded billiard in hyperbolic space of dimension d &ge; 2, every regular fixed point of every positive iterate of the specular collision map has finite order of contact with the identity, so the regular periodic set lies in a countable union of smooth hypersurfaces and has Liouville measure zero, with sharp Hausdorff dimension bounds 2d &minus; 3 on the collision section and 2d &minus; 2 in the interior phase space.</p><p>On the unit sphere S<sup>d</sup>, an identity Taylor return of period q requires length k&pi; and q &equiv; (d + 1)k (mod 2), and smooth tables admit open families of least period q precisely for even q &ge; 2 in every dimension and odd q &ge; d + 1 in even dimensions.</p><p><strong>Expanded December 25, 2026:</strong> establishes the complete unrestricted least-period classification for real-analytic spherical billiards without hemisphere restrictions and allowing multiple boundary components (open sets of regular periodic orbits occur precisely for q &equiv; 2 (mod 4) at length L<sub>q</sub> = (1 + q/2)&pi;), adds a curvature-inertia criterion, proves computability of three minimal uniform order bounds, and determines the exact period-two order bound. The algebraic and chart reduction core from the earlier version is formalized in the companion Lean 4 archive (HyperbolicSphericalBilliards_P0Fixed_V4_4k_verified.tar.gz); the expanded theorems are proved analytically with companion verification script verify.py.</p>",
+  "description": "For every bounded smooth billiard in hyperbolic space of dimension d ≥ 2 and every q ≥ 1, the q-th collision iterate differs from the identity at some finite Taylor order at each regular fixed point. The regular periodic set has measure zero, with sharp Hausdorff dimension bounds 2d − 3 on the section and 2d − 2 in the flow.\n\nOn the unit sphere, an identity Taylor return requires length kπ and q ≡ (d + 1)k (mod 2). For odd k at least d + 1 visits have totally geodesic jets. Smooth tables admit open families of least period q exactly for even q and for odd q ≥ d + 1 in even dimension. For real-analytic tables the exact list in every dimension is q ≡ 2 (mod 4), with length (1 + q/2)π. Such a family visits a single antipodally invariant component on which the antipodal map exchanges sides. In particular none occurs in an open hemisphere. The proof reduces a formal identity on geodesics to a scalar action on their frames. We also obtain computable order bounds, including a test using the inertia of the second forms at the impacts.\n\nSpaceForms-lean4-stage1-v201.tar.gz contains partial Stage-1 Lean 4 proofs of algebraic, symbolic and conditional results in SpaceForms, with no numbered result proved in full and the analytic, measure-theoretic and existence proofs remaining on paper.",
   "keywords": [
     "Ivrii conjecture",
     "hyperbolic billiards",
@@ -28,5 +28,14 @@
     "specular reflection",
     "formal power series",
     "Hausdorff dimension"
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": [],
+      "type": "ContactPerson",
+      "email": "qianpeng@student.unimelb.edu.au"
+    }
   ]
 }
